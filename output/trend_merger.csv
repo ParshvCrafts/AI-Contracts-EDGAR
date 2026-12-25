@@ -1,0 +1,891 @@
+month,phrase,exhibits
+2012-01,all,49
+2012-01,artificial intelligence,0
+2012-01,machine learning,0
+2012-01,generative AI,0
+2012-01,open source,4
+2012-02,all,62
+2012-02,artificial intelligence,0
+2012-02,machine learning,0
+2012-02,generative AI,0
+2012-02,open source,18
+2012-03,all,60
+2012-03,artificial intelligence,0
+2012-03,machine learning,0
+2012-03,generative AI,0
+2012-03,open source,11
+2012-04,all,98
+2012-04,artificial intelligence,0
+2012-04,machine learning,0
+2012-04,generative AI,0
+2012-04,open source,20
+2012-05,all,101
+2012-05,artificial intelligence,0
+2012-05,machine learning,0
+2012-05,generative AI,0
+2012-05,open source,16
+2012-06,all,89
+2012-06,artificial intelligence,0
+2012-06,machine learning,0
+2012-06,generative AI,0
+2012-06,open source,17
+2012-07,all,86
+2012-07,artificial intelligence,0
+2012-07,machine learning,0
+2012-07,generative AI,0
+2012-07,open source,19
+2012-08,all,105
+2012-08,artificial intelligence,0
+2012-08,machine learning,0
+2012-08,generative AI,0
+2012-08,open source,10
+2012-09,all,73
+2012-09,artificial intelligence,0
+2012-09,machine learning,0
+2012-09,generative AI,0
+2012-09,open source,9
+2012-10,all,75
+2012-10,artificial intelligence,0
+2012-10,machine learning,0
+2012-10,generative AI,0
+2012-10,open source,11
+2012-11,all,96
+2012-11,artificial intelligence,0
+2012-11,machine learning,0
+2012-11,generative AI,0
+2012-11,open source,20
+2012-12,all,92
+2012-12,artificial intelligence,0
+2012-12,machine learning,0
+2012-12,generative AI,0
+2012-12,open source,6
+2013-01,all,75
+2013-01,artificial intelligence,0
+2013-01,machine learning,0
+2013-01,generative AI,0
+2013-01,open source,13
+2013-02,all,80
+2013-02,artificial intelligence,0
+2013-02,machine learning,0
+2013-02,generative AI,0
+2013-02,open source,14
+2013-03,all,66
+2013-03,artificial intelligence,0
+2013-03,machine learning,0
+2013-03,generative AI,0
+2013-03,open source,4
+2013-04,all,90
+2013-04,artificial intelligence,0
+2013-04,machine learning,0
+2013-04,generative AI,0
+2013-04,open source,12
+2013-05,all,132
+2013-05,artificial intelligence,0
+2013-05,machine learning,0
+2013-05,generative AI,0
+2013-05,open source,21
+2013-06,all,71
+2013-06,artificial intelligence,0
+2013-06,machine learning,0
+2013-06,generative AI,0
+2013-06,open source,4
+2013-07,all,109
+2013-07,artificial intelligence,0
+2013-07,machine learning,0
+2013-07,generative AI,0
+2013-07,open source,7
+2013-08,all,113
+2013-08,artificial intelligence,0
+2013-08,machine learning,0
+2013-08,generative AI,0
+2013-08,open source,13
+2013-09,all,99
+2013-09,artificial intelligence,0
+2013-09,machine learning,0
+2013-09,generative AI,0
+2013-09,open source,13
+2013-10,all,75
+2013-10,artificial intelligence,0
+2013-10,machine learning,0
+2013-10,generative AI,0
+2013-10,open source,7
+2013-11,all,84
+2013-11,artificial intelligence,0
+2013-11,machine learning,0
+2013-11,generative AI,0
+2013-11,open source,13
+2013-12,all,101
+2013-12,artificial intelligence,0
+2013-12,machine learning,0
+2013-12,generative AI,0
+2013-12,open source,15
+2014-01,all,85
+2014-01,artificial intelligence,0
+2014-01,machine learning,0
+2014-01,generative AI,0
+2014-01,open source,14
+2014-02,all,89
+2014-02,artificial intelligence,0
+2014-02,machine learning,0
+2014-02,generative AI,0
+2014-02,open source,9
+2014-03,all,81
+2014-03,artificial intelligence,0
+2014-03,machine learning,0
+2014-03,generative AI,0
+2014-03,open source,11
+2014-04,all,100
+2014-04,artificial intelligence,0
+2014-04,machine learning,0
+2014-04,generative AI,0
+2014-04,open source,5
+2014-05,all,80
+2014-05,artificial intelligence,0
+2014-05,machine learning,0
+2014-05,generative AI,0
+2014-05,open source,10
+2014-06,all,99
+2014-06,artificial intelligence,0
+2014-06,machine learning,0
+2014-06,generative AI,0
+2014-06,open source,16
+2014-07,all,128
+2014-07,artificial intelligence,0
+2014-07,machine learning,0
+2014-07,generative AI,0
+2014-07,open source,20
+2014-08,all,107
+2014-08,artificial intelligence,0
+2014-08,machine learning,0
+2014-08,generative AI,0
+2014-08,open source,16
+2014-09,all,126
+2014-09,artificial intelligence,0
+2014-09,machine learning,0
+2014-09,generative AI,0
+2014-09,open source,30
+2014-10,all,130
+2014-10,artificial intelligence,0
+2014-10,machine learning,0
+2014-10,generative AI,0
+2014-10,open source,9
+2014-11,all,110
+2014-11,artificial intelligence,0
+2014-11,machine learning,0
+2014-11,generative AI,0
+2014-11,open source,20
+2014-12,all,97
+2014-12,artificial intelligence,0
+2014-12,machine learning,0
+2014-12,generative AI,0
+2014-12,open source,16
+2015-01,all,75
+2015-01,artificial intelligence,0
+2015-01,machine learning,0
+2015-01,generative AI,0
+2015-01,open source,11
+2015-02,all,111
+2015-02,artificial intelligence,0
+2015-02,machine learning,0
+2015-02,generative AI,0
+2015-02,open source,27
+2015-03,all,102
+2015-03,artificial intelligence,0
+2015-03,machine learning,0
+2015-03,generative AI,0
+2015-03,open source,20
+2015-04,all,114
+2015-04,artificial intelligence,0
+2015-04,machine learning,0
+2015-04,generative AI,0
+2015-04,open source,19
+2015-05,all,108
+2015-05,artificial intelligence,0
+2015-05,machine learning,0
+2015-05,generative AI,0
+2015-05,open source,17
+2015-06,all,114
+2015-06,artificial intelligence,0
+2015-06,machine learning,0
+2015-06,generative AI,0
+2015-06,open source,6
+2015-07,all,115
+2015-07,artificial intelligence,0
+2015-07,machine learning,0
+2015-07,generative AI,0
+2015-07,open source,12
+2015-08,all,91
+2015-08,artificial intelligence,0
+2015-08,machine learning,0
+2015-08,generative AI,0
+2015-08,open source,15
+2015-09,all,90
+2015-09,artificial intelligence,0
+2015-09,machine learning,0
+2015-09,generative AI,0
+2015-09,open source,21
+2015-10,all,120
+2015-10,artificial intelligence,0
+2015-10,machine learning,0
+2015-10,generative AI,0
+2015-10,open source,33
+2015-11,all,145
+2015-11,artificial intelligence,0
+2015-11,machine learning,0
+2015-11,generative AI,0
+2015-11,open source,23
+2015-12,all,89
+2015-12,artificial intelligence,0
+2015-12,machine learning,0
+2015-12,generative AI,0
+2015-12,open source,5
+2016-01,all,82
+2016-01,artificial intelligence,0
+2016-01,machine learning,0
+2016-01,generative AI,0
+2016-01,open source,3
+2016-02,all,81
+2016-02,artificial intelligence,0
+2016-02,machine learning,0
+2016-02,generative AI,0
+2016-02,open source,14
+2016-03,all,90
+2016-03,artificial intelligence,0
+2016-03,machine learning,0
+2016-03,generative AI,0
+2016-03,open source,10
+2016-04,all,117
+2016-04,artificial intelligence,0
+2016-04,machine learning,0
+2016-04,generative AI,0
+2016-04,open source,26
+2016-05,all,122
+2016-05,artificial intelligence,0
+2016-05,machine learning,0
+2016-05,generative AI,0
+2016-05,open source,27
+2016-06,all,110
+2016-06,artificial intelligence,0
+2016-06,machine learning,0
+2016-06,generative AI,0
+2016-06,open source,25
+2016-07,all,98
+2016-07,artificial intelligence,0
+2016-07,machine learning,0
+2016-07,generative AI,0
+2016-07,open source,24
+2016-08,all,92
+2016-08,artificial intelligence,0
+2016-08,machine learning,0
+2016-08,generative AI,0
+2016-08,open source,16
+2016-09,all,87
+2016-09,artificial intelligence,0
+2016-09,machine learning,0
+2016-09,generative AI,0
+2016-09,open source,16
+2016-10,all,91
+2016-10,artificial intelligence,0
+2016-10,machine learning,0
+2016-10,generative AI,0
+2016-10,open source,11
+2016-11,all,139
+2016-11,artificial intelligence,0
+2016-11,machine learning,0
+2016-11,generative AI,0
+2016-11,open source,26
+2016-12,all,76
+2016-12,artificial intelligence,0
+2016-12,machine learning,0
+2016-12,generative AI,0
+2016-12,open source,15
+2017-01,all,105
+2017-01,artificial intelligence,0
+2017-01,machine learning,0
+2017-01,generative AI,0
+2017-01,open source,16
+2017-02,all,86
+2017-02,artificial intelligence,2
+2017-02,machine learning,2
+2017-02,generative AI,0
+2017-02,open source,18
+2017-03,all,81
+2017-03,artificial intelligence,0
+2017-03,machine learning,0
+2017-03,generative AI,0
+2017-03,open source,10
+2017-04,all,138
+2017-04,artificial intelligence,0
+2017-04,machine learning,0
+2017-04,generative AI,0
+2017-04,open source,18
+2017-05,all,124
+2017-05,artificial intelligence,0
+2017-05,machine learning,0
+2017-05,generative AI,0
+2017-05,open source,13
+2017-06,all,108
+2017-06,artificial intelligence,0
+2017-06,machine learning,0
+2017-06,generative AI,0
+2017-06,open source,11
+2017-07,all,115
+2017-07,artificial intelligence,0
+2017-07,machine learning,0
+2017-07,generative AI,0
+2017-07,open source,21
+2017-08,all,121
+2017-08,artificial intelligence,0
+2017-08,machine learning,0
+2017-08,generative AI,0
+2017-08,open source,22
+2017-09,all,75
+2017-09,artificial intelligence,0
+2017-09,machine learning,0
+2017-09,generative AI,0
+2017-09,open source,18
+2017-10,all,99
+2017-10,artificial intelligence,0
+2017-10,machine learning,0
+2017-10,generative AI,0
+2017-10,open source,23
+2017-11,all,86
+2017-11,artificial intelligence,0
+2017-11,machine learning,0
+2017-11,generative AI,0
+2017-11,open source,14
+2017-12,all,106
+2017-12,artificial intelligence,0
+2017-12,machine learning,0
+2017-12,generative AI,0
+2017-12,open source,22
+2018-01,all,109
+2018-01,artificial intelligence,0
+2018-01,machine learning,0
+2018-01,generative AI,0
+2018-01,open source,16
+2018-02,all,78
+2018-02,artificial intelligence,0
+2018-02,machine learning,0
+2018-02,generative AI,0
+2018-02,open source,19
+2018-03,all,111
+2018-03,artificial intelligence,0
+2018-03,machine learning,0
+2018-03,generative AI,0
+2018-03,open source,24
+2018-04,all,111
+2018-04,artificial intelligence,0
+2018-04,machine learning,0
+2018-04,generative AI,0
+2018-04,open source,11
+2018-05,all,110
+2018-05,artificial intelligence,0
+2018-05,machine learning,0
+2018-05,generative AI,0
+2018-05,open source,19
+2018-06,all,134
+2018-06,artificial intelligence,0
+2018-06,machine learning,0
+2018-06,generative AI,0
+2018-06,open source,21
+2018-07,all,97
+2018-07,artificial intelligence,0
+2018-07,machine learning,0
+2018-07,generative AI,0
+2018-07,open source,15
+2018-08,all,98
+2018-08,artificial intelligence,0
+2018-08,machine learning,0
+2018-08,generative AI,0
+2018-08,open source,16
+2018-09,all,117
+2018-09,artificial intelligence,0
+2018-09,machine learning,0
+2018-09,generative AI,0
+2018-09,open source,30
+2018-10,all,137
+2018-10,artificial intelligence,0
+2018-10,machine learning,0
+2018-10,generative AI,0
+2018-10,open source,29
+2018-11,all,133
+2018-11,artificial intelligence,0
+2018-11,machine learning,0
+2018-11,generative AI,0
+2018-11,open source,22
+2018-12,all,74
+2018-12,artificial intelligence,0
+2018-12,machine learning,0
+2018-12,generative AI,0
+2018-12,open source,10
+2019-01,all,110
+2019-01,artificial intelligence,0
+2019-01,machine learning,0
+2019-01,generative AI,0
+2019-01,open source,14
+2019-02,all,55
+2019-02,artificial intelligence,0
+2019-02,machine learning,0
+2019-02,generative AI,0
+2019-02,open source,19
+2019-03,all,90
+2019-03,artificial intelligence,0
+2019-03,machine learning,0
+2019-03,generative AI,0
+2019-03,open source,28
+2019-04,all,85
+2019-04,artificial intelligence,0
+2019-04,machine learning,0
+2019-04,generative AI,0
+2019-04,open source,14
+2019-05,all,93
+2019-05,artificial intelligence,0
+2019-05,machine learning,0
+2019-05,generative AI,0
+2019-05,open source,13
+2019-06,all,116
+2019-06,artificial intelligence,2
+2019-06,machine learning,0
+2019-06,generative AI,0
+2019-06,open source,28
+2019-07,all,86
+2019-07,artificial intelligence,0
+2019-07,machine learning,0
+2019-07,generative AI,0
+2019-07,open source,22
+2019-08,all,116
+2019-08,artificial intelligence,1
+2019-08,machine learning,0
+2019-08,generative AI,0
+2019-08,open source,18
+2019-09,all,73
+2019-09,artificial intelligence,0
+2019-09,machine learning,0
+2019-09,generative AI,0
+2019-09,open source,10
+2019-10,all,87
+2019-10,artificial intelligence,0
+2019-10,machine learning,0
+2019-10,generative AI,0
+2019-10,open source,15
+2019-11,all,83
+2019-11,artificial intelligence,1
+2019-11,machine learning,1
+2019-11,generative AI,0
+2019-11,open source,17
+2019-12,all,119
+2019-12,artificial intelligence,0
+2019-12,machine learning,0
+2019-12,generative AI,0
+2019-12,open source,19
+2020-01,all,71
+2020-01,artificial intelligence,0
+2020-01,machine learning,0
+2020-01,generative AI,0
+2020-01,open source,15
+2020-02,all,89
+2020-02,artificial intelligence,0
+2020-02,machine learning,0
+2020-02,generative AI,0
+2020-02,open source,24
+2020-03,all,55
+2020-03,artificial intelligence,0
+2020-03,machine learning,0
+2020-03,generative AI,0
+2020-03,open source,10
+2020-04,all,26
+2020-04,artificial intelligence,0
+2020-04,machine learning,0
+2020-04,generative AI,0
+2020-04,open source,5
+2020-05,all,48
+2020-05,artificial intelligence,0
+2020-05,machine learning,0
+2020-05,generative AI,0
+2020-05,open source,1
+2020-06,all,61
+2020-06,artificial intelligence,0
+2020-06,machine learning,0
+2020-06,generative AI,0
+2020-06,open source,14
+2020-07,all,51
+2020-07,artificial intelligence,0
+2020-07,machine learning,0
+2020-07,generative AI,0
+2020-07,open source,21
+2020-08,all,111
+2020-08,artificial intelligence,0
+2020-08,machine learning,0
+2020-08,generative AI,0
+2020-08,open source,36
+2020-09,all,71
+2020-09,artificial intelligence,0
+2020-09,machine learning,2
+2020-09,generative AI,0
+2020-09,open source,29
+2020-10,all,166
+2020-10,artificial intelligence,0
+2020-10,machine learning,0
+2020-10,generative AI,0
+2020-10,open source,38
+2020-11,all,98
+2020-11,artificial intelligence,0
+2020-11,machine learning,0
+2020-11,generative AI,0
+2020-11,open source,23
+2020-12,all,109
+2020-12,artificial intelligence,1
+2020-12,machine learning,1
+2020-12,generative AI,0
+2020-12,open source,40
+2021-01,all,120
+2021-01,artificial intelligence,3
+2021-01,machine learning,0
+2021-01,generative AI,0
+2021-01,open source,49
+2021-02,all,129
+2021-02,artificial intelligence,2
+2021-02,machine learning,0
+2021-02,generative AI,0
+2021-02,open source,69
+2021-03,all,159
+2021-03,artificial intelligence,0
+2021-03,machine learning,0
+2021-03,generative AI,0
+2021-03,open source,57
+2021-04,all,125
+2021-04,artificial intelligence,1
+2021-04,machine learning,0
+2021-04,generative AI,0
+2021-04,open source,42
+2021-05,all,103
+2021-05,artificial intelligence,1
+2021-05,machine learning,1
+2021-05,generative AI,0
+2021-05,open source,46
+2021-06,all,140
+2021-06,artificial intelligence,2
+2021-06,machine learning,6
+2021-06,generative AI,0
+2021-06,open source,57
+2021-07,all,103
+2021-07,artificial intelligence,2
+2021-07,machine learning,1
+2021-07,generative AI,0
+2021-07,open source,38
+2021-08,all,102
+2021-08,artificial intelligence,2
+2021-08,machine learning,2
+2021-08,generative AI,0
+2021-08,open source,44
+2021-09,all,86
+2021-09,artificial intelligence,0
+2021-09,machine learning,0
+2021-09,generative AI,0
+2021-09,open source,28
+2021-10,all,100
+2021-10,artificial intelligence,6
+2021-10,machine learning,2
+2021-10,generative AI,0
+2021-10,open source,37
+2021-11,all,110
+2021-11,artificial intelligence,2
+2021-11,machine learning,2
+2021-11,generative AI,0
+2021-11,open source,47
+2021-12,all,128
+2021-12,artificial intelligence,5
+2021-12,machine learning,5
+2021-12,generative AI,0
+2021-12,open source,51
+2022-01,all,52
+2022-01,artificial intelligence,0
+2022-01,machine learning,0
+2022-01,generative AI,0
+2022-01,open source,22
+2022-02,all,102
+2022-02,artificial intelligence,0
+2022-02,machine learning,0
+2022-02,generative AI,0
+2022-02,open source,29
+2022-03,all,84
+2022-03,artificial intelligence,2
+2022-03,machine learning,2
+2022-03,generative AI,0
+2022-03,open source,20
+2022-04,all,87
+2022-04,artificial intelligence,0
+2022-04,machine learning,0
+2022-04,generative AI,0
+2022-04,open source,28
+2022-05,all,116
+2022-05,artificial intelligence,3
+2022-05,machine learning,3
+2022-05,generative AI,0
+2022-05,open source,34
+2022-06,all,75
+2022-06,artificial intelligence,0
+2022-06,machine learning,0
+2022-06,generative AI,0
+2022-06,open source,17
+2022-07,all,64
+2022-07,artificial intelligence,0
+2022-07,machine learning,0
+2022-07,generative AI,0
+2022-07,open source,22
+2022-08,all,91
+2022-08,artificial intelligence,2
+2022-08,machine learning,2
+2022-08,generative AI,0
+2022-08,open source,35
+2022-09,all,93
+2022-09,artificial intelligence,1
+2022-09,machine learning,1
+2022-09,generative AI,0
+2022-09,open source,21
+2022-10,all,83
+2022-10,artificial intelligence,0
+2022-10,machine learning,0
+2022-10,generative AI,0
+2022-10,open source,26
+2022-11,all,76
+2022-11,artificial intelligence,1
+2022-11,machine learning,1
+2022-11,generative AI,0
+2022-11,open source,49
+2022-12,all,85
+2022-12,artificial intelligence,3
+2022-12,machine learning,3
+2022-12,generative AI,0
+2022-12,open source,35
+2023-01,all,72
+2023-01,artificial intelligence,0
+2023-01,machine learning,0
+2023-01,generative AI,0
+2023-01,open source,21
+2023-02,all,65
+2023-02,artificial intelligence,2
+2023-02,machine learning,2
+2023-02,generative AI,0
+2023-02,open source,16
+2023-03,all,60
+2023-03,artificial intelligence,1
+2023-03,machine learning,0
+2023-03,generative AI,0
+2023-03,open source,14
+2023-04,all,54
+2023-04,artificial intelligence,2
+2023-04,machine learning,2
+2023-04,generative AI,0
+2023-04,open source,18
+2023-05,all,108
+2023-05,artificial intelligence,0
+2023-05,machine learning,0
+2023-05,generative AI,0
+2023-05,open source,39
+2023-06,all,78
+2023-06,artificial intelligence,2
+2023-06,machine learning,0
+2023-06,generative AI,0
+2023-06,open source,22
+2023-07,all,66
+2023-07,artificial intelligence,1
+2023-07,machine learning,0
+2023-07,generative AI,0
+2023-07,open source,18
+2023-08,all,99
+2023-08,artificial intelligence,2
+2023-08,machine learning,2
+2023-08,generative AI,0
+2023-08,open source,31
+2023-09,all,58
+2023-09,artificial intelligence,0
+2023-09,machine learning,0
+2023-09,generative AI,0
+2023-09,open source,13
+2023-10,all,109
+2023-10,artificial intelligence,5
+2023-10,machine learning,5
+2023-10,generative AI,0
+2023-10,open source,36
+2023-11,all,44
+2023-11,artificial intelligence,3
+2023-11,machine learning,0
+2023-11,generative AI,0
+2023-11,open source,14
+2023-12,all,82
+2023-12,artificial intelligence,1
+2023-12,machine learning,1
+2023-12,generative AI,0
+2023-12,open source,16
+2024-01,all,74
+2024-01,artificial intelligence,0
+2024-01,machine learning,0
+2024-01,generative AI,0
+2024-01,open source,16
+2024-02,all,59
+2024-02,artificial intelligence,3
+2024-02,machine learning,3
+2024-02,generative AI,0
+2024-02,open source,14
+2024-03,all,46
+2024-03,artificial intelligence,4
+2024-03,machine learning,3
+2024-03,generative AI,0
+2024-03,open source,12
+2024-04,all,71
+2024-04,artificial intelligence,5
+2024-04,machine learning,3
+2024-04,generative AI,1
+2024-04,open source,36
+2024-05,all,65
+2024-05,artificial intelligence,4
+2024-05,machine learning,4
+2024-05,generative AI,0
+2024-05,open source,20
+2024-06,all,65
+2024-06,artificial intelligence,2
+2024-06,machine learning,1
+2024-06,generative AI,0
+2024-06,open source,25
+2024-07,all,72
+2024-07,artificial intelligence,8
+2024-07,machine learning,7
+2024-07,generative AI,0
+2024-07,open source,24
+2024-08,all,62
+2024-08,artificial intelligence,0
+2024-08,machine learning,0
+2024-08,generative AI,0
+2024-08,open source,25
+2024-09,all,66
+2024-09,artificial intelligence,3
+2024-09,machine learning,1
+2024-09,generative AI,1
+2024-09,open source,22
+2024-10,all,76
+2024-10,artificial intelligence,5
+2024-10,machine learning,3
+2024-10,generative AI,0
+2024-10,open source,14
+2024-11,all,75
+2024-11,artificial intelligence,5
+2024-11,machine learning,2
+2024-11,generative AI,0
+2024-11,open source,17
+2024-12,all,76
+2024-12,artificial intelligence,10
+2024-12,machine learning,4
+2024-12,generative AI,1
+2024-12,open source,26
+2025-01,all,61
+2025-01,artificial intelligence,14
+2025-01,machine learning,8
+2025-01,generative AI,2
+2025-01,open source,36
+2025-02,all,53
+2025-02,artificial intelligence,4
+2025-02,machine learning,4
+2025-02,generative AI,1
+2025-02,open source,23
+2025-03,all,73
+2025-03,artificial intelligence,8
+2025-03,machine learning,8
+2025-03,generative AI,0
+2025-03,open source,23
+2025-04,all,53
+2025-04,artificial intelligence,7
+2025-04,machine learning,5
+2025-04,generative AI,0
+2025-04,open source,11
+2025-05,all,65
+2025-05,artificial intelligence,11
+2025-05,machine learning,6
+2025-05,generative AI,2
+2025-05,open source,30
+2025-06,all,63
+2025-06,artificial intelligence,7
+2025-06,machine learning,5
+2025-06,generative AI,1
+2025-06,open source,17
+2025-07,all,92
+2025-07,artificial intelligence,17
+2025-07,machine learning,7
+2025-07,generative AI,0
+2025-07,open source,25
+2025-08,all,82
+2025-08,artificial intelligence,5
+2025-08,machine learning,3
+2025-08,generative AI,1
+2025-08,open source,21
+2025-09,all,70
+2025-09,artificial intelligence,12
+2025-09,machine learning,7
+2025-09,generative AI,4
+2025-09,open source,18
+2025-10,all,96
+2025-10,artificial intelligence,10
+2025-10,machine learning,3
+2025-10,generative AI,0
+2025-10,open source,36
+2025-11,all,72
+2025-11,artificial intelligence,12
+2025-11,machine learning,5
+2025-11,generative AI,2
+2025-11,open source,21
+2025-12,all,84
+2025-12,artificial intelligence,27
+2025-12,machine learning,15
+2025-12,generative AI,4
+2025-12,open source,34
+2026-01,all,50
+2026-01,artificial intelligence,15
+2026-01,machine learning,13
+2026-01,generative AI,5
+2026-01,open source,23
+2026-02,all,79
+2026-02,artificial intelligence,34
+2026-02,machine learning,20
+2026-02,generative AI,6
+2026-02,open source,30
+2026-03,all,76
+2026-03,artificial intelligence,19
+2026-03,machine learning,13
+2026-03,generative AI,2
+2026-03,open source,34
+2026-04,all,66
+2026-04,artificial intelligence,10
+2026-04,machine learning,5
+2026-04,generative AI,2
+2026-04,open source,19
+2026-05,all,69
+2026-05,artificial intelligence,10
+2026-05,machine learning,4
+2026-05,generative AI,2
+2026-05,open source,13
+2026-06,all,88
+2026-06,artificial intelligence,31
+2026-06,machine learning,20
+2026-06,generative AI,7
+2026-06,open source,40
+2026-07,all,81
+2026-07,artificial intelligence,25
+2026-07,machine learning,19
+2026-07,generative AI,6
+2026-07,open source,26
+2026-08,all,62
+2026-08,artificial intelligence,16
+2026-08,machine learning,10
+2026-08,generative AI,2
+2026-08,open source,20
+2026-09,all,74
+2026-09,artificial intelligence,16
+2026-09,machine learning,13
+2026-09,generative AI,3
+2026-09,open source,21
+2026-10,all,86
+2026-10,artificial intelligence,27
+2026-10,machine learning,24
+2026-10,generative AI,10
+2026-10,open source,36
