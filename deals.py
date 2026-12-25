@@ -55,4 +55,4 @@ if __name__ == "__main__":
             loans[r["recipient"]].append(int(r["max_usd"]))
     for who, v in loans.items():
         print(f"{who}: {len(v)} GPU loans, ${sum(v) / 1e9:.2f}B")
-    print(f"total: {sum(map(len, loans.values()))} loans, ${sum(map(sum, loans.values())) / 1e9:.2f}B maximum commitments")
+    print(f"total: {sum(map(len, loans.values()))} loans, ${sum(map(sum, loans.values())) / 1e9:.2f}B committed")

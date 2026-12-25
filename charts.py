@@ -58,9 +58,9 @@ def trend_chart():
 def secrets_chart():
     c = pd.read_csv(OUT / "merger_ai_clauses.csv", keep_default_na=False)
     g = (c.no_secrets_in_ai_tools != "").groupby(c.filed.str[:4]).agg(["sum", "size"])
-    fig, ax = canvas("A new promise: \u201cwe kept our secrets out of AI tools\u201d",
-                     "Share of acquisition agreements with real AI clauses that restrict putting secrets into AI tools",
-                     "346 unique agreements with 5+ AI mentions, *to Oct 2026. Found by pattern matching, so read as a lower bound.")
+    fig, ax = canvas("A new contract clause: keep secrets out of AI tools",
+                     "Share of acquisition agreements with 5+ AI mentions that restrict putting secrets into AI tools",
+                     "346 unique agreements filed with the SEC. *Through October 2026. Clauses found by a text rule.")
     share = g["sum"] / g["size"] * 100
     ax.bar(range(len(g)), share, width=.32, color=BLUE)
     for i, (n, size) in enumerate(g.itertuples(index=False)):
@@ -73,9 +73,9 @@ def secrets_chart():
 def loans_chart():
     rows = sorted((r for r in deals.rows() if r["type"] == "GPU loan"), key=lambda r: r["agreement_date"], reverse=True)
     total = sum(int(r["max_usd"]) for r in rows) / 1e9
-    fig, ax = canvas(f"${total:.1f} billion of loans to buy AI servers, from {len(rows)} filed contracts",
-                     "Maximum commitment in each credit agreement, by signing date ($ billions)",
-                     "Commitments, not amounts drawn. Only loans whose full contract was filed on SEC EDGAR and found by this search.",
+    fig, ax = canvas(f"${total:.1f} billion of loans to finance AI servers, from {len(rows)} filed contracts",
+                     "Amount committed in each credit agreement, by signing date ($ billions)",
+                     "Commitments, not amounts drawn. Two Aug 2026 Nscale copies are unsigned. Only loans whose full contract was filed on SEC EDGAR and found by this search.",
                      size=(10, 6.2), left=.13)
     colors = {"CoreWeave": BLUE, "Nscale": ORANGE, "IREN": AQUA}
     for i, r in enumerate(rows):

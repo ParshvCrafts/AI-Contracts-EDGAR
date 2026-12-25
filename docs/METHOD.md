@@ -44,20 +44,20 @@ It then repeats the search with an AI phrase added. Filings by foreign companies
 
 `clauses.py` reads the 346 unique M&A agreements since 2023 with five or more AI mentions. These include stock and asset purchase agreements, so they are a wider set than the merger agreements in the trend. The rule looks within 350 characters of an AI term for a restriction on putting confidential material into prompts, inputs or AI tools.
 
-**Checks:** the first version was too loose (about 14 of 20 matches right) and was rewritten. The current rule was spot-checked twice, on 31 and 22 matches, with one error. Rules for training data, bias and ownership were tried and removed because they were not accurate enough.
+**Checks:** the first version was too loose (about 14 of 20 matches right) and was rewritten. The current rule was spot-checked twice, on 31 and 22 matches, with one error. Missed clauses have not been measured. Rules for training data, bias and ownership were tried and removed because they were not accurate enough.
 
 ## 5. Deal ledger
 
 `data/deals.csv` was built by reading contracts, not by a rule, so it is a selection and not a complete list. `deals.py` checks every quote and dollar amount against the filing. The type labels are my reading:
 
-- **GPU loan:** the borrower uses the money to buy AI servers.
+- **GPU loan:** financing for AI servers and related costs such as fees and reserves.
 - **Compute supply:** a customer buys computing capacity or systems.
 - **Customer financing:** a customer lends to or pays its supplier in advance.
-- **Supplier financing:** a supplier invests in or backs a company in its market.
+- **Supplier financing:** a supplier invests in or backs a company in its market. The contract itself does not always show a customer relationship.
 
 ## 6. What didn't hold up
 
-- **Redaction.** Computing contracts since 2023 hide terms more often than others (70% against 35%), but a few companies file most of them. Counting each company once, the gap shrinks to 55% against 37%, across only 29 computing companies. That is not strong enough to call a finding.
+- **Redaction.** Computing contracts seemed to hide terms more often than others, but a few companies file most of them, and the gap shrank when each company counted once. It also depended on how "computing contract" was defined, so it is not reported as a finding.
 - **Search quality.** In a sample of 40 results from the main search family, 40% were clear or possible AI agreements. A search hit is a lead, which is why the findings use the contract text.
 
 ## 7. Known gaps

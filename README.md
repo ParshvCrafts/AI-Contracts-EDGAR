@@ -6,28 +6,27 @@ What do AI deals look like on paper? Companies talk about AI in press releases, 
 
 ## What I found
 
-**1. AI is becoming a standard topic in merger agreements.** The phrase "artificial intelligence" appeared in 2% of merger agreements filed in 2023, 6% in 2024, 16% in 2025 and 28% in 2026 (203 of 731, through October). "Open source", an older tech phrase used for comparison, went from 29% to 36% over the same years, so a shift toward tech deals does not explain the jump.
+**1. AI is becoming a standard topic in merger agreements.** The phrase "artificial intelligence" appeared in 2% of merger agreements filed in 2023, 6% in 2024, 16% in 2025 and 28% in 2026 (203 of 731, through October). "Open source", an older tech phrase used for comparison, went from 29% to 36% over the same years, so a shift toward tech deals is unlikely to explain most of the jump.
 
-Other business contracts have barely changed. Among about 8,600 material contracts (supply, service, loan and employment agreements and similar) filed in February, May and August 2026, fewer than 1% mention artificial intelligence. AI is something buyers ask about when they acquire a company, not yet something most contracts cover.
+Other business contracts have barely changed. Among about 8,600 material contracts (supply, service, loan and employment agreements and similar) filed in February, May and August 2026, fewer than 1% mention artificial intelligence. Merger agreements are longer and cover more topics, which explains part of the gap. Even so, AI shows up when a company is bought far more than in its everyday contracts.
 
-**2. Sellers now promise they kept secrets out of AI tools.** Among merger and acquisition agreements with real AI clauses (five or more AI mentions), 0 of 16 restricted putting confidential information into AI tools in 2023. In 2026, 69 of 185 (37%) did. The earliest one I found was filed in [January 2024](https://www.sec.gov/Archives/edgar/data/1169445/000119312524008957/d611562dex21.htm). Of the 91 agreements with this promise, 40 make an exception for tools that don't train on or keep the input.
+**2. A new clause restricts putting secrets into AI tools.** I looked at merger and acquisition agreements with at least five AI mentions. In 2023, 0 of 16 had a clause against putting confidential information into AI tools. In 2026, 69 of 185 (37%) did. Many use nearly the same words, which suggests the clause is spreading through law firms' templates. It is often qualified: at least 40 of the 91 agreements allow tools that don't train on or keep the input.
 
-![Bar chart: share of acquisition agreements with AI clauses that restrict putting secrets into AI tools, 0% in 2023, 4% in 2024, 21% in 2025, 37% in 2026](docs/assets/secrets-clause.png)
+![Bar chart: share of acquisition agreements with five or more AI mentions that restrict putting secrets into AI tools, 0% in 2023, 4% in 2024, 21% in 2025, 37% in 2026](docs/assets/secrets-clause.png)
 
-**3. AI servers are being bought with very large loans.** Ten filed credit agreements commit up to $32.6 billion to three companies that rent out AI computing power: CoreWeave, Nscale and IREN. Seven of the ten are from 2026.
+**3. AI servers are being financed with very large loans.** Ten filed credit agreements commit $30.8 billion to three companies that rent out AI computing power: CoreWeave, Nscale and IREN. Seven of the ten are from 2026.
 
 ![Bar chart: ten GPU loans by signing date, from $2.3 billion in July 2023 to $1.9 billion in August 2026, the largest $8.5 billion](docs/assets/gpu-loans.png)
 
-**4. Customers and suppliers are financing each other.** The usual direction is that a customer pays a supplier after delivery. Several AI contracts work differently:
+**4. Customers and suppliers are financing each other.** Normally a customer pays its supplier after delivery. Several AI contracts work differently:
 
 ```mermaid
 flowchart LR
-    Amazon -- "$35.0B equity commitment" --> OpenAI
-    OpenAI -- "$1.0B loan, 6% interest" --> Cerebras
+    Amazon -- "$35.0B conditional equity commitment" --> OpenAI
+    OpenAI -- "$1.0B loan, repayable in services" --> Cerebras
     Cerebras -- "750 MW of computing by 2028" --> OpenAI
-    G42 -- "$300M advance on a $1.4B purchase" --> Cerebras
+    G42 -- "$300M advance payment" --> Cerebras
     Microsoft -- "$1.9B upfront of a $9.7B contract" --> IREN
-    NVIDIA -- "$1.5B prepaid for shares" --> SB[SB Energy]
 ```
 
 NVIDIA also filed a template guaranty that caps its liability to a data center landlord at $105 billion, for sites totaling 4.25 GW. That is a ceiling on a possible obligation, not a payment.
@@ -59,7 +58,7 @@ More detail, checks and error rates: [docs/METHOD.md](docs/METHOD.md).
 
 ## Run it
 
-Python 3.11. The charts, tests and deal amounts work from the files in this repo:
+Python 3.11. The charts and tests work from the files in this repo:
 
 ```bash
 python -m venv .venv
@@ -86,7 +85,7 @@ python deals.py && python charts.py
 | File | Rows | Content |
 |---|---|---|
 | [data/deals.csv](data/deals.csv) | 21 | AI infrastructure deals: parties, amount, caveat, exact quote, link |
-| [output/merger_ai_clauses.csv](output/merger_ai_clauses.csv) | 346 | Merger and acquisition agreements with real AI clauses, and the matching passage |
+| [output/merger_ai_clauses.csv](output/merger_ai_clauses.csv) | 346 | Merger and acquisition agreements with five or more AI mentions, and the matching passage |
 | [output/features.csv](output/features.csv) | 3,943 | Every contract: AI mentions, redactions, largest dollar amount, copy links |
 | [output/trend_merger.csv](output/trend_merger.csv) | 890 | Merger agreements per month and phrase, 2012 to 2026 |
 | [output/trend_contract.csv](output/trend_contract.csv) | 180 | The same for other material contracts, three months a year, 2015 to 2026 |
@@ -95,9 +94,9 @@ python deals.py && python charts.py
 ## Limits
 
 - **Only public filings.** Private companies rarely file contracts, public ones file only the important ones, and prices are often blacked out.
-- **Finding 1 counts filings.** It includes re-filed agreements, and one mention is enough. Counting only agreements with five or more AI mentions gives a smaller share with the same shape: about 1% in 2023 and 21% in 2026.
-- **Finding 2 is a lower bound.** The rule misses unusual wording. In two spot checks (31 and 22 matches), one match was wrong.
-- **Finding 3 counts commitments,** not money borrowed, and only loans this search found. A newer loan may replace an older one.
+- **Finding 1 counts filings, not deals.** It includes re-filed agreements, and one mention is enough. Counting only agreements with five or more AI mentions gives a smaller share with the same shape: about 1% in 2023 and 21% in 2026.
+- **Finding 2 depends on a text rule.** In two spot checks (31 and 22 matches), one match was wrong. I have not measured how many clauses it misses. The 2023 group is small (16), and agreements with fewer AI mentions are left out; one of those, from [October 2023](https://www.sec.gov/Archives/edgar/data/1169445/000119312523257783/d570178dex21.htm), already had a similar clause.
+- **Finding 3 counts commitments,** not money borrowed, and only loans this search found. The loans also cover fees and reserves. The filed copies of two Nscale loans ($3.05 billion) show no signatures.
 - This is research, not legal or investment advice.
 
 ## Background
