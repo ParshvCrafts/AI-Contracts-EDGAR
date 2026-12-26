@@ -3,18 +3,19 @@
   "removed": {
     "short": 3241,
     "signed before 2020": 158,
-    "amendment": 289,
-    "other document": 782,
+    "amendment": 281,
+    "other document": 904,
     "not downloaded": 1
   },
-  "copies": 2907,
-  "same_deal_other_filer": 315,
-  "unique_agreements": 5984,
+  "copies": 2871,
+  "same_deal_other_filer": 307,
+  "restated": 135,
+  "unique_agreements": 5779,
   "by_kind": {
-    "merger": 3119,
-    "asset": 802,
-    "spac": 606,
-    "equity": 1457
+    "merger": 2970,
+    "asset": 808,
+    "spac": 571,
+    "equity": 1430
   },
-  "dated_from_agreement": 5769
+  "dated_from_agreement": 5712
 }

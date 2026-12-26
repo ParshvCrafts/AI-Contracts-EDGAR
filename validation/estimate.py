@@ -4,7 +4,8 @@ Usage: python -m validation.estimate   (offline)
 The rules read every agreement but make mistakes; the labels are more accurate but cover a random sample. The difference
 estimator combines them: the rule's count over all agreements, plus the average (label - rule) in the held-out test sample
 scaled up to every agreement that mentions AI. Intervals resample the test sample and the agreements (2,000 bootstrap draws).
-Agreements with no AI term count as having no AI clause. Output: output/clause_estimates.csv
+Agreements with no AI term count as having no AI clause. Labeled agreements that the
+corpus no longer contains (repeats and related documents found after labeling) are skipped. Output: output/clause_estimates.csv
 """
 import csv
 
@@ -30,7 +31,8 @@ def estimate(rule, mentions, errors):
 if __name__ == "__main__":
     rng = np.random.default_rng(SEED)
     rows = {r["doc_id"]: r for r in read(OUT / "clauses.csv")}
-    test = [r for r in read(HERE / "validation" / "labels.csv") if r["split"] == "test"]
+    test = [r for r in read(HERE / "validation" / "labels.csv") if r["split"] == "test" and r["doc_id"] in rows]
+    print(len(test), "test items are in the corpus")
     out = []
     for clause in RULES:
         for year in YEARS:

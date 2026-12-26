@@ -85,13 +85,18 @@ class Agreements(unittest.TestCase):
     def test_kind_and_amendments(self):
         for head, want in (("AGREEMENT AND PLAN OF MERGER by and among", ("merger", False)), ("BUSINESS COMBINATION AGREEMENT", ("spac", False)),
                            ("ASSET PURCHASE AGREEMENT between", ("asset", False)), ("MEMBERSHIP INTEREST PURCHASE AGREEMENT", ("equity", False)),
-                           ("AMENDMENT NO. 2 TO AGREEMENT AND PLAN OF MERGER", ("merger", True)), ("BYLAWS OF THE COMPANY", ("other", False))):
+                           ("AMENDMENT NO. 2 TO AGREEMENT AND PLAN OF MERGER", ("merger", True)), ("BYLAWS OF THE COMPANY", ("other", False)),
+                           ("VOTING AND SUPPORT AGREEMENT. Concurrently the parties enter into an Agreement and Plan of Merger", ("other", False)),
+                           ("AGREEMENT AND PLAN OF MERGER by and among A and B. Exhibit A: Form of Voting Agreement", ("merger", False)),
+                           ("ACQUISITION AGREEMENT between", ("equity", False))):
             self.assertEqual(agreements.classify(head), want, head)
 
     def test_signing_date(self):
         head = "PURCHASE AGREEMENT among the Trust U/T/A dated December 18, 2020 and Buyer, dated as of January 22, 2025"
         self.assertEqual(agreements.signed(head, "2025-01-23"), "2025-01-22")          # the trust's date is not the agreement's
         self.assertEqual(agreements.signed("Dated as of May 1, 2026", "2025-01-23"), "")  # a date after filing is a typo or a deadline
+        for text in ("made as of the 22 nd day of January, 2025", "Dated 22 January 2025", "as of this 22nd day of January 2025"):
+            self.assertEqual(agreements.signed(text, "2025-01-23"), "2025-01-22", text)
 
     def test_both_sides_filing_one_deal(self):
         body = [f"word{i}" for i in range(3000)]
@@ -102,6 +107,10 @@ class Agreements(unittest.TestCase):
         features.full.cache_clear()
         with mock.patch.object(texts, "load", docs.get):
             self.assertEqual(agreements.same_deal(rows), {"seller": "buyer"})
+            days = {"buyer": "2025-11-01", "seller": "2026-01-05", "other": "2026-02-01"}
+            later = [r | {"signed": days[r["doc_id"]], "restated": r["doc_id"] != "buyer"} for r in rows]
+            self.assertEqual(agreements.restatements(later), {"seller": "buyer"})           # a restated deal counts once, at its first signing
+            self.assertEqual(agreements.restatements([r | {"restated": False} for r in later]), {})
 
 
 class Clauses(unittest.TestCase):
@@ -167,10 +176,10 @@ class Ledger(unittest.TestCase):
 
 class Readme(unittest.TestCase):
     def test_readme_matches_the_data(self):
-        """Every headline number in the README must come from findings.py."""
+        """The main numbers in the README must come from findings.py."""
         f = findings.compute()
         text = (deals.HERE / "README.md").read_text(encoding="utf-8")
-        for name, label in (("compliance", "Follows AI laws"), ("secrets", "Keeps sensitive"), ("ip_creation", "Says how AI"), ("training_data", "Covers rights")):
+        for name, label in (("compliance", "Follows AI laws"), ("secrets", "Limits sensitive"), ("ip_creation", "Says how AI"), ("training_data", "Covers rights")):
             line = next(x for x in text.splitlines() if x.startswith(f"| {label}"))
             years = f["clauses"][name]
             want = [f"{years[y][0]}%" for y in ("2023", "2024", "2025", "2026")] + [f"{years['2026'][1]}% to {years['2026'][2]}%"]
@@ -179,10 +188,13 @@ class Readme(unittest.TestCase):
                      f"{f['ai_share_tech']['2024']:.0f}% of agreements filed by tech", f"against {f['ai_share_other']['2024']:.0f}% for all others",
                      f"others had reached {f['ai_share_other']['2026']:.0f}%", f"would still be {f['ai_share_2026_with_2023_mix']}%",
                      f"{f['ai_share_jan_oct']['2023']}% in 2023 and {f['ai_share_jan_oct']['2026']}% in 2026",
-                     f"more than {f['firms']['most_by_one_firm']} of the {f['firms']['agreements_since_2024']} found",
-                     f"commit ${f['debt']['total_bn']} billion", f"accounts for ${f['debt']['by_borrower_bn']['CoreWeave']:.1f} billion"):
+                     f"more than {f['firms']['most_by_one_firm']} of them",
+                     f"The {f['firms']['agreements_since_2024']} agreements found with it",
+                     f"set out ${f['debt']['total_bn']} billion", f"accounts for ${f['debt']['by_borrower_bn']['CoreWeave']:.1f} billion",
+                     f"worth ${f['debt']['unsigned_bn']} billion, were filed without", f"Another ${f['data_center_debt_bn']} billion",
+                     f"{f['repeat_share']}% were repeats", f"has {f['coverage']}% of the agreements"):
             self.assertIn(want, text)
-        self.assertEqual(f["debt"]["contracts"], 17)
+        self.assertEqual(f["debt"]["contracts"], 15)
 
 
 if __name__ == "__main__":

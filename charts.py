@@ -33,7 +33,7 @@ def save(fig, name):
 
 
 def spread_chart(f):
-    fig, ax = canvas("AI wording started with tech filers, then spread to others", 'Share of acquisition agreements that mention "artificial intelligence"',
+    fig, ax = canvas("AI wording took off in tech deals first, then spread", 'Share of acquisition agreements that mention "artificial intelligence"',
                      SOURCE.format(f["agreements"]) + " Tech = industry code of the filer.")
     fig.subplots_adjust(right=.80)
     years = list(f["ai_share"])
@@ -50,7 +50,7 @@ def spread_chart(f):
 
 
 def clause_chart(f):
-    names = {"compliance": "Follows AI laws,\nlicenses or policies", "secrets": "Keeps secrets\nout of AI tools", "ip_creation": "How AI was used\nto create IP",
+    names = {"compliance": "Follows AI laws,\nlicenses or policies", "secrets": "Limits secrets\nin AI tools", "ip_creation": "How AI was used\nto create IP",
              "training_data": "Rights to AI\ntraining data"}
     fig, axes = canvas("Four AI clauses that were almost absent in 2023", "Estimated share of all acquisition agreements with each clause; lines show 95% intervals",
                        SOURCE.format(f["agreements"]), cols=4)
@@ -73,7 +73,7 @@ def debt_chart(f):
     d = d[(d.category == "compute_debt") & (d.amount_usd >= 1e9)].sort_values(["signed", "amount_usd"]).reset_index(drop=True)
     total, n = f["debt"]["total_bn"], f["debt"]["contracts"]
     fig, ax = canvas(f"${total:.0f} billion in loans and notes for AI computing", f"Debt contracts of $1 billion or more, in billions of dollars. These are {len(d)} of the {n} contracts in the total.",
-                     "Source: 209 computing contracts chosen by a fixed rule. Amounts committed at signing, not drawn.",
+                     "Source: 209 computing contracts chosen by a fixed rule. Amounts agreed at signing, not drawn. Four Nscale contracts ($4.1 billion) were filed unsigned.",
                      size=(10, 1.9 + .42 * len(d)), left=.28)
     top = {b: c for b, c in zip(d.groupby("recipient").amount_usd.sum().sort_values(ascending=False).index, (BLUE, ORANGE, AQUA))}
     ax.barh(d.index, d.amount_usd / 1e9, height=.64, color=[top.get(r, "#9a9a9a") for r in d.recipient])

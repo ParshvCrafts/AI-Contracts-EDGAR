@@ -2,6 +2,7 @@
 
 300 unique agreements signed in 2023 or later that mention AI, chosen at random with a fixed seed. The first 100 are for writing
 the rules (dev); the other 200 are only for measuring them (test). The rule's own answers are not in the sheets.
+Drawn once, from the corpus as of commit c9c44c8; do not redraw, because the labels belong to this sample.
 Output: validation/sample.csv (item, split, doc_id) and cache/label/items-*.txt, 50 items each, with the AI passages.
 """
 import csv, random

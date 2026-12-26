@@ -1,4 +1,4 @@
-"""Compute every number published in the README.   Usage: python findings.py   (offline, seconds)
+"""Compute the main numbers published in the README.   Usage: python findings.py   (offline, seconds)
 
 Output: output/findings.json. test_rules.py checks that the README quotes these numbers, so text and data cannot drift apart.
 """
@@ -53,7 +53,14 @@ def compute():
             debt = d[(d.category == "compute_debt") & d.amount_usd.notna()]
             f["debt"] = {"contracts": len(debt), "total_bn": round(debt.amount_usd.sum() / 1e9, 1), "borrowers": debt.recipient.nunique(),
                          "by_borrower_bn": (debt.groupby("recipient").amount_usd.sum() / 1e9).round(2).sort_values(ascending=False).to_dict(),
+                         "unsigned_bn": round(debt[debt.signed_copy == "no"].amount_usd.sum() / 1e9, 1),
                          "by_year_bn": (debt.groupby(debt.signed.str[:4]).amount_usd.sum() / 1e9).round(1).to_dict()}
+            other = d[(d.category == "data_center_debt") & ~d.note.fillna("").str.startswith("Repaid")]    # one note was repaid by a later loan
+            f["data_center_debt_bn"] = round(other.amount_usd.sum() / 1e9, 1)
+    flow, cover = (json.loads((OUT / n).read_text()) for n in ("corpus_flow.json", "coverage.json"))
+    repeats = flow["copies"] + flow["same_deal_other_filer"] + flow["restated"]
+    f["repeat_share"] = round(100 * repeats / (repeats + flow["unique_agreements"]))
+    f["coverage"] = round(100 * cover["in_corpus"] / cover["found_by_other_searches"], 1)
     return f
 
 
