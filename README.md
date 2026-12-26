@@ -101,6 +101,6 @@ python deals.py && python charts.py
 
 ## Background
 
-I started this as part of a UC Berkeley Data Discovery research project on AI agreements and now develop it independently. I used AI coding assistants for parts of the code and for first-pass reading of contracts. The rules, tests and quoted sources are here so the results don't depend on trusting either.
+I started this as part of a UC Berkeley Data Discovery research project on AI agreements and now develop it independently. Every rule, test and quoted source is in this repo, so each result can be checked.
 
 [MIT License](LICENSE). SEC filings are public records.
