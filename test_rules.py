@@ -189,6 +189,7 @@ class Readme(unittest.TestCase):
                      f"others had reached {f['ai_share_other']['2026']:.0f}%", f"would still be {f['ai_share_2026_with_2023_mix']}%",
                      f"{f['ai_share_jan_oct']['2023']}% in 2023 and {f['ai_share_jan_oct']['2026']}% in 2026",
                      f"more than {f['firms']['most_by_one_firm']} of them",
+                     f"{f['secrets_prompts_or_inputs']} of the {f['firms']['agreements_since_2024']} use a form of",
                      f"The {f['firms']['agreements_since_2024']} agreements found with it",
                      f"set out ${f['debt']['total_bn']} billion", f"accounts for ${f['debt']['by_borrower_bn']['CoreWeave']:.1f} billion",
                      f"worth ${f['debt']['unsigned_bn']} billion, were filed without", f"Another ${f['data_center_debt_bn']} billion",

@@ -17,7 +17,7 @@ What does AI look like in real contracts? This project collects the acquisition 
 | Limits sensitive information going into AI tools | 0.1% | 1.6% | 6.8% | 14.1% | 10.9% to 17.7% |
 | Covers rights to AI training data | 0.1% | 3.5% | 4.8% | 12.1% | 9.2% to 15.2% |
 
-The sensitive-information clause is not tied to one law firm. The 138 agreements found with it since 2024 name more than 70 firms, and no firm appears in more than 17 of them. The wording is often very similar, which suggests that lawyers copy it from shared models.
+The sensitive-information clause is not tied to one law firm. The 138 agreements found with it since 2024 name more than 70 firms, and no firm appears in more than 17 of them. The wording is often shared, though: 77 of the 138 use a form of the phrase "prompts or inputs".
 
 **2. AI wording took off in tech deals first, then spread.** In 2024, 34% of agreements filed by tech companies mentioned "artificial intelligence", against 7% for all others. By 2026 the others had reached 31%. Across all agreements the share went from 4.0% in 2023 to 32.4% in 2026.
 
@@ -59,8 +59,8 @@ Four choices matter most:
 
 - **AI terms are never used to choose agreements.** The corpus is built from general deal wording, so searching for AI cannot inflate the shares.
 - **One deal counts once.** The same agreement is often filed by both companies, attached again later, or restated. Of the full-length agreements, 36% were repeats.
-- **Every rule has a measured error rate.** The rules were written on 100 agreements, frozen, then scored once on 200 others. The sensitive-information rule is right 92% of the time it fires and finds 77% of the clauses. The shares above are corrected for these errors.
-- **Deals were not picked by hand.** A fixed rule lists 209 computing contracts, and each one was reviewed. Every amount has an exact quote that `deals.py` checks against the filing.
+- **Every rule has a measured error rate.** The rules were written on 100 agreements, frozen, then scored on 200 others. The sensitive-information rule is right 92% of the time it fires and finds 77% of the clauses. The shares above are corrected for these errors.
+- **Deals were not picked by hand.** A fixed rule lists 209 computing contracts, and each one was reviewed. Each has an exact quote that `deals.py` checks against the filing. The one amount a script cannot confirm is explained in the method.
 
 Full method, error rates and what did not hold up: [docs/METHOD.md](docs/METHOD.md).
 
@@ -115,13 +115,13 @@ Then run the four commands above again. Downloads can be interrupted and resumed
 - **Only public filings.** Private deals are rarely filed, and prices are often blacked out. Filings on forms for foreign companies, including F-4 merger filings, are left out.
 - **A few agreements are missing.** The collection has 98.7% of the agreements that separate AI searches found. Coverage of agreements that never mention AI was not measured.
 - **2026 covers January to October.** Comparing only January to October of each year gives nearly the same result: 3.8% in 2023 and 32.4% in 2026 mention artificial intelligence.
-- **"Tech" describes the company that filed,** which is sometimes the buyer rather than the company being sold. There are fewer than 100 tech agreements a year, so the drop from 49% to 40% between 2025 and 2026 may be chance.
-- **The clause shares are estimates.** They depend on the labels described in [docs/METHOD.md](docs/METHOD.md), and the intervals do not cover mistakes in the labels themselves.
-- **The debt total counts commitments,** not money drawn, and only contracts these searches found. Another $2.9 billion was lent for data centers under contracts that do not say the money is for AI computing. It is not included.
+- **"Tech" describes the company that filed,** which is sometimes the buyer rather than the company being sold. There were fewer than 100 tech agreements a year from 2023, so the drop from 49% to 40% between 2025 and 2026 may be chance.
+- **The clause shares are estimates.** They depend on the labels described in [docs/METHOD.md](docs/METHOD.md), which no legal expert has checked, and the intervals do not cover mistakes in the labels.
+- **The debt total counts commitments,** not money drawn, and only contracts these searches found. Another $2.9 billion of data center loans is not included, because those contracts do not say the money is for AI computing.
 - This is research, not legal or investment advice.
 
 ## Background
 
-This started as part of a UC Berkeley Data Discovery research project on AI agreements. I now develop it independently.
+This started as part of a UC Berkeley Data Discovery research project on AI agreements. I finished it independently.
 
 [MIT License](LICENSE). SEC filings are public records.

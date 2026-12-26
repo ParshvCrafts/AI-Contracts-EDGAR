@@ -172,6 +172,7 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1124804/000119312524047061/d793739dex21.htm"
     }
   ],
+  "secrets_prompts_or_inputs": 77,
   "firms": {
     "with_clause": 81,
     "agreements_since_2024": 138,

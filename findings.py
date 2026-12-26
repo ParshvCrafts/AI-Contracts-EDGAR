@@ -45,6 +45,8 @@ def compute():
     f["clauses"] = {k: {r.year: [round(100 * v, 1) for v in (r.corrected_share, r.low, r.high)] for r in g.itertuples()} for k, g in est.groupby("clause")}
     f["first_secrets"] = c[c.secrets != ""].sort_values("signed")[["signed", "company", "url"]].head(3).to_dict("records")
     firms = pd.read_csv(OUT / "firms.csv")
+    recent = c[(c.signed >= "2024") & (c.secrets != "")].secrets
+    f["secrets_prompts_or_inputs"] = int(recent.str.contains(r"prompts? (?:or|and) inputs?|inputs? (?:or|and) prompts?", case=False).sum())
     f["firms"] = {"with_clause": int((firms.with_secrets_clause > 0).sum()), "agreements_since_2024": int(((c.signed >= "2024") & (c.secrets != "")).sum()),
                   "most_by_one_firm": int(firms.with_secrets_clause.max())}
     if (HERE / "data" / "deals.csv").exists():
