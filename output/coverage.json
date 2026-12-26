@@ -1,0 +1,20 @@
+{
+  "found_by_other_searches": 831,
+  "in_corpus": 819,
+  "missed": 12,
+  "missed_containing_in_witness_whereof": 0,
+  "missed_doc_ids": [
+    "0000071829-25-000143:a20258knov24-exhibit21.htm",
+    "0000802481-20-000009:a2exhibitstospa.htm",
+    "0000813672-24-000092:ex21cdns03312024.htm",
+    "0001193125-25-258571:plmr-ex2_1.htm",
+    "0001193125-26-389814:hain-ex2_1.htm",
+    "0001213900-26-097862:ea030415201ex2-1.htm",
+    "0001493152-26-019778:ex2-1.htm",
+    "0001493152-26-037023:ex2-1.htm",
+    "0001606757-26-000028:exhibit21spa.htm",
+    "0001628280-26-057213:spa_annexcombined.htm",
+    "0001628280-26-066212:cowboy-purchaseagreement.htm",
+    "0001829126-26-006013:cxappinc_ex2-1.htm"
+  ]
+}

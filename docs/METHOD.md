@@ -1,66 +1,78 @@
 # Method and checks
 
-## 1. Search
+## 1. The set of agreements
 
-`keywords.py` builds 2,166 queries in five families. Most pair a contract term with an AI term, such as `"master services agreement" "GPU capacity"`, and both must appear in the same document.
+**Collection.** `corpus.py` asks the SEC's full-text search, week by week from January 2020 to October 2026, for documents matching any of five general deal phrases (listed in the file). It keeps the EX-2 exhibits, the slot for acquisition agreements. No AI term is used. The phrases were chosen on a test week, where they matched every acquisition agreement that nine broader queries returned. Filings by foreign companies are left out because they number exhibits differently.
 
-| Family | Built from | Queries |
+**From exhibits to agreements.** `agreements.py` reduces 13,677 exhibits to 5,984 agreements:
+
+| Step | Removed |
+|---|---|
+| Under 5,000 words (letters, side agreements) | 3,241 |
+| Not an acquisition agreement | 782 |
+| Amendments | 289 |
+| Signed before 2020 | 158 |
+| Could not be downloaded | 1 |
+| Copies: at least 95% of five-word sequences shared | 2,907 |
+| Same signing date and at least 50% shared: one deal filed by both sides | 315 |
+
+The 50% cutoff sits in a natural gap. Among agreements signed on the same day, unrelated ones share under 30% of their text. Each agreement is dated by its signing date, or by filing date when none is found (215 agreements).
+
+**Coverage.** The separate contract searches in section 4 found 831 agreements that belong in this set. The corpus has 819 of them, or 98.6% (`validation/coverage.py`). None of the 12 missing ones contains "in witness whereof", a phrase two of the five queries require. All 831 matched an AI search, so this does not measure coverage of agreements that never mention AI.
+
+## 2. The clause rules
+
+[validation/CODEBOOK.md](../validation/CODEBOOK.md) defines four clauses in plain language. `clauses.py` looks for each one in sentences near an AI term. Definitions do not count, and neither do company names such as "Tempus AI, Inc."
+
+**Labels.** 300 agreements signed since 2023 that mention AI were drawn at random (fixed seed) from 543. A language model labeled each one twice, in separate runs that saw only the codebook and the passages, not the rules or each other's answers. The two runs agreed on 1,195 of 1,200 answers. That shows the codebook is applied consistently, not that every label is right, because both runs could share the same mistake. The labels are in the repo so anyone can check or replace them.
+
+**Test.** The rules were written on 100 of the 300 and committed before being scored once on the other 200:
+
+| Clause | Correct when flagged (precision) | Clauses found (recall) |
 |---|---|---|
-| MSA | service, hosting and order terms × AI terms | 1,118 |
-| LICENSE | license and distribution terms × AI terms | 494 |
-| STACK | AI hardware and infrastructure terms × contract types | 280 |
-| DEAL | merger and partnership terms × AI terms | 209 |
-| PARTY | legal and brand names of AI companies | 65 |
+| Follows AI laws, licenses or policies | 95% (88 to 98) | 92% (84 to 96) |
+| Keeps sensitive information out of AI tools | 92% (80 to 97) | 77% (65 to 86) |
+| How AI was used to create IP | 92% (82 to 96) | 89% (79 to 94) |
+| Rights to AI training data | 85% (74 to 92) | 90% (79 to 96) |
 
-The SEC's search API returns at most 10,000 hits per query. Thirty queries went over, so they also require `"in witness whereof"`, a phrase found near the signature block of most signed contracts. Ambiguous terms were dropped after checking their hits: "ASIC" is also Australia's securities regulator, and "TPU" is also a plastic.
+The secrecy rule mostly misses looser wording, such as a promise that AI was not used "in a manner that would affect the confidentiality" of trade secrets.
 
-The window is 2001-01-01 to 2026-10-31. The result is 139,792 documents. Of these, 3,962 are contract or merger exhibits, and 3,943 could be downloaded. The other 19 are old filings with no separate file.
+**Correction.** `validation/estimate.py` combines both sources: the rule's share over all agreements, plus the average difference between label and rule in the test sample, scaled to all agreements that mention AI. Intervals come from 2,000 bootstrap draws. For 2023 there are only 13 test agreements, so read those figures as "close to zero".
 
-## 2. Text and copies
+## 3. What explains the rise
 
-`texts.py` converts each contract to plain text. `features.py` counts AI terms, redaction marks, megawatts and dollar amounts.
+- **Deal mix.** Agreements were grouped by filer industry, deal type and length. With each group at its 2023 weight, the 2026 share mentioning AI is 28.2% instead of 31.2%.
+- **Industry.** Tech means SIC codes 3570-3579, 3660-3679 and 7370-7379.
+- **Law firms.** `firms.py` reads the firms named in each notice section. It shows who took part in a deal, not who wrote the clause. Spelling variants make the raw count of 81 slightly too high, so the README says "more than 70".
 
-Two contracts are copies if at least 95% of their distinct five-word sequences match. To avoid comparing all 7.8 million pairs, each contract gets a small fingerprint (the 64 lowest hashes). Only pairs that share half their fingerprint are compared in full. This is a simple form of MinHash.
+## 4. Computing deals
 
-## 3. Trend
+**Search.** `keywords.py` builds 2,310 queries that pair a contract term with an AI term, or name an AI company. They return 148,848 documents for 2001 to October 2026. Queries over the SEC's cap of 10,000 results also require "in witness whereof", a phrase found in most signed contracts.
 
-`trend.py` does not use the downloaded contracts. It asks the search API for every document that matches a base query and keeps the right exhibit type:
+**Selection.** `candidates.py` applies a fixed rule to the contracts filed since 2023. A contract is read if it uses computing terms often, or if it matched an AI company's name and mentions $100 million or more. All 209 were read with the help of a language model, mostly in excerpts, and a second, separate review tried to disprove every amount, category and relationship. `deals.py` then checks each quote and amount against the filing.
 
-| Kind | Base query | Exhibit | Months |
-|---|---|---|---|
-| merger | "agreement and plan of merger" and "in witness whereof" | EX-2 | all, 2012 to Oct 2026 |
-| contract | "in witness whereof" | EX-10 | Feb, May and Aug, 2015 to 2026 |
+- **compute_debt:** loans and notes for GPU servers or other AI computing, counted at the amount committed at signing. Optional increases, tax facilities and general corporate debt are left out.
+- **data_center_debt:** the same for data centers whose contract does not mention AI computing.
+- **compute_sale:** a customer buys or rents AI computing. Most prices are blacked out.
+- **partner_finance:** money or stock between two companies that a filed contract also shows to be customer and supplier.
 
-It then repeats the search with an AI phrase added. Filings by foreign companies are left out because they number exhibits differently.
+One amount cannot be checked by script. CoreWeave's September 2025 amendment is filed as a redline in which the deleted and inserted digits run together. The $3.0 billion is confirmed by its minimum draw of $2.4 billion, which is 80%.
 
-**Check:** the number of merger agreements containing "artificial intelligence" matched a separate count in the downloaded texts in every year (203 and 203 in 2026).
+The purpose of IREN's $2.1 billion of notes comes from a companion contract for the same project. One contract in the ledger, OpenAI's purchase from Cerebras, falls outside the selection rule and is marked as such.
 
-| Share containing "artificial intelligence" | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
-|---|---|---|---|---|---|---|
-| Merger agreements | 1.9% | 1.2% | 2.1% | 6.1% | 15.5% | 27.8% |
-| Other material contracts | 0.2% | 0.1% | 0.2% | 0.2% | 0.5% | 0.9% |
+## 5. What didn't hold up
 
-## 4. Clause detection
+Earlier versions of this project reported these. Each failed a check and was replaced or dropped.
 
-`clauses.py` reads the 346 unique M&A agreements since 2023 with five or more AI mentions. These include stock and asset purchase agreements, so they are a wider set than the merger agreements in the trend. The rule looks within 350 characters of an AI term for a restriction on putting confidential material into prompts, inputs or AI tools.
+- **Counting filings instead of agreements.** A third of the filings were repeats of the same agreement.
+- **Looking only at agreements with five or more AI mentions.** Many real AI clauses are in agreements that mention AI once or twice.
+- **A hand-picked list of ten loans, $30.8 billion.** Reading every candidate added seven contracts.
+- **NVIDIA's investments as customer financing.** No filed contract shows that the companies involved buy from NVIDIA.
+- **A redaction gap** between computing contracts and others. A few companies caused most of it.
 
-**Checks:** the first version was too loose (about 14 of 20 matches right) and was rewritten. The current rule was spot-checked twice, on 31 and 22 matches, with one error. Missed clauses have not been measured. Rules for training data, bias and ownership were tried and removed because they were not accurate enough.
+## 6. Known gaps
 
-## 5. Deal ledger
-
-`data/deals.csv` was built by reading contracts, not by a rule, so it is a selection and not a complete list. `deals.py` checks every quote and dollar amount against the filing. The type labels are my reading:
-
-- **GPU loan:** financing for AI servers and related costs such as fees and reserves.
-- **Compute supply:** a customer buys computing capacity or systems.
-- **Customer financing:** a customer lends to or pays its supplier in advance.
-- **Supplier financing:** a supplier invests in or backs a company in its market. The contract itself does not always show a customer relationship.
-
-## 6. What didn't hold up
-
-- **Redaction.** Computing contracts seemed to hide terms more often than others, but a few companies file most of them, and the gap shrank when each company counted once. It also depended on how "computing contract" was defined, so it is not reported as a finding.
-- **Search quality.** In a sample of 40 results from the main search family, 40% were clear or possible AI agreements. A search hit is a lead, which is why the findings use the contract text.
-
-## 7. Known gaps
-
-- Searches do not include "service contract", "service agreement" or "cooperation agreement". In a check against 27 contracts already known to be relevant, 22 were found as contracts, 1 was found but ranked lower and 4 were missed.
-- The API sometimes repeats a result across pages. This affected 223 of 625,991 hits (0.04%), so a few documents may be missing.
+- An agreement signed again in amended and restated form under a new date counts twice.
+- The clauses are counted whether or not they are limited by exceptions or by what the seller knows.
+- The search API sometimes repeats a result across pages, so a few documents may be missing.
+- Nothing here shows why the clauses spread.

@@ -3,16 +3,16 @@
     "2001-01-01",
     "2026-10-31"
   ],
-  "queries": 2166,
+  "queries": 2310,
   "not_collected": 0,
-  "documents": 139792,
+  "documents": 148848,
   "by_priority": {
-    "1": 896,
-    "2": 3066,
-    "3": 97185,
-    "4": 38645
+    "1": 1095,
+    "2": 3027,
+    "3": 102083,
+    "4": 42643
   },
-  "sha256_documents_csv": "15539f3ee63bf660ecd50a3d99be74a4bd67cfeba488aecbb0cce37c4dd09658",
-  "sha256_keywords_py": "6570afc4a5dbe524ae0ff868cea05937212ab5bf293fd807eb0b377eb113c9cd",
-  "built_utc": "2026-12-25T23:01:19+00:00"
+  "sha256_documents_csv": "7130043bfdd8d163abb03562586b631ca340faf69b9c9d833d1a0337e78fc87e",
+  "sha256_keywords_py": "f5611bd3cef93dfa82e5451fc7d9cbb89aec910128c9ba3732e9dc97b0cd9c4c",
+  "built_utc": "2026-12-26T03:12:47+00:00"
 }

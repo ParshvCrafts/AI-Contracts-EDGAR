@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import keywords
-from sec import search
+from sec import FOREIGN_FORMS as FOREIGN, search
 
 START, END = "2001-01-01", "2026-10-31"  # fixed window => same results on rerun (FTS starts 2001)
 PAGE = 100                       # API returns 100 hits/page, max 10,000 per query
@@ -79,7 +79,6 @@ def cmd_collect():
 # Fund holdings / ownership / fund-prospectus forms: mention AI companies as investments, not deals.
 NOISE_EXACT = ("3", "4", "5", "144", "D", "FWP", "424B2")
 NOISE_PREFIX = ("NPORT", "N-CSR", "N-Q", "N-MFP", "N-1A", "N-2", "13F", "SC 13", "SCHEDULE 13", "485", "497", "40-17")
-FOREIGN = ("20-F", "40-F", "6-K", "F-1", "F-4")
 
 
 def doc_type(h):

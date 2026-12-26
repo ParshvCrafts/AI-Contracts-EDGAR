@@ -1,0 +1,20 @@
+{
+  "exhibits": 13677,
+  "removed": {
+    "short": 3241,
+    "signed before 2020": 158,
+    "amendment": 289,
+    "other document": 782,
+    "not downloaded": 1
+  },
+  "copies": 2907,
+  "same_deal_other_filer": 315,
+  "unique_agreements": 5984,
+  "by_kind": {
+    "merger": 3119,
+    "asset": 802,
+    "spac": 606,
+    "equity": 1457
+  },
+  "dated_from_agreement": 5769
+}

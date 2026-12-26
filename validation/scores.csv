@@ -1,0 +1,5 @@
+clause,yes,flagged,correct,kappa,precision,precision_low,precision_high,recall,recall_low,recall_high
+secrets,57,48,44,1.0,0.917,0.804,0.967,0.772,0.648,0.862
+ip_creation,62,60,55,1.0,0.917,0.819,0.964,0.887,0.785,0.944
+training_data,52,55,47,0.962,0.855,0.738,0.924,0.904,0.794,0.958
+compliance,96,93,88,0.99,0.946,0.88,0.977,0.917,0.844,0.957

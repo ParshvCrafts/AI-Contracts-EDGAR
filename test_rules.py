@@ -1,8 +1,13 @@
 """Run: python -m unittest   (offline checks of the rules the findings depend on)"""
-import unittest
+import csv, unittest
+from unittest import mock
 
-import clauses, deals, features, keywords, texts, trend
+import numpy as np
+
+import agreements, clauses, deals, features, findings, keywords, sec, texts
 from scraper import doc_type
+from validation.estimate import estimate
+from validation.score import kappa, wilson
 
 
 class Search(unittest.TestCase):
@@ -30,12 +35,12 @@ class Search(unittest.TestCase):
     def test_every_broad_query_is_narrowed(self):
         """A misspelled entry in NARROWED would silently leave that query over the API cap."""
         qs = {qid: q for qid, _, q in keywords.build_queries()}
-        self.assertEqual(sum(q.endswith(keywords.CONTRACT_SIGNAL) for q in qs.values()), 30)
+        self.assertEqual(sum(q.endswith(keywords.CONTRACT_SIGNAL) for q in qs.values()), 33)
         self.assertEqual(qs["PARTY-0029"], '"CoreWeave" "in witness whereof"')
 
     def test_trend_counts_only_the_right_exhibits(self):
         def is_merger(form, ft):
-            return trend.is_exhibit({"form": form, "file_type": ft}, "EX-2")
+            return sec.is_exhibit({"form": form, "file_type": ft}, "EX-2")
         self.assertTrue(is_merger("8-K", "EX-2.1") and is_merger("8-K", "EX-2"))
         self.assertFalse(is_merger("10-K", "EX-21.1") or is_merger("6-K", "EX-2.1") or is_merger("8-K", "EX-10.1"))
 
@@ -61,12 +66,10 @@ class Text(unittest.TestCase):
 class Copies(unittest.TestCase):
     def run_copies(self, a, b):
         docs = {"old": a, "new": b}
-        original, features.full = features.full, lambda d: features.shingles(features.words(docs[d]))
-        try:
+        features.full.cache_clear()
+        with mock.patch.object(texts, "load", docs.get):
             sk = {d: sorted(features.shingles(features.words(t)))[:features.SKETCH] for d, t in docs.items()}
             return features.copies(sk, rank=["old", "new"].index)
-        finally:
-            features.full = original
 
     def test_refiled_contract_points_to_the_earliest(self):
         text = " ".join(f"word{i}" for i in range(2000))
@@ -78,35 +81,108 @@ class Copies(unittest.TestCase):
         self.assertEqual(self.run_copies(text, amended), {})
 
 
+class Agreements(unittest.TestCase):
+    def test_kind_and_amendments(self):
+        for head, want in (("AGREEMENT AND PLAN OF MERGER by and among", ("merger", False)), ("BUSINESS COMBINATION AGREEMENT", ("spac", False)),
+                           ("ASSET PURCHASE AGREEMENT between", ("asset", False)), ("MEMBERSHIP INTEREST PURCHASE AGREEMENT", ("equity", False)),
+                           ("AMENDMENT NO. 2 TO AGREEMENT AND PLAN OF MERGER", ("merger", True)), ("BYLAWS OF THE COMPANY", ("other", False))):
+            self.assertEqual(agreements.classify(head), want, head)
+
+    def test_signing_date(self):
+        head = "PURCHASE AGREEMENT among the Trust U/T/A dated December 18, 2020 and Buyer, dated as of January 22, 2025"
+        self.assertEqual(agreements.signed(head, "2025-01-23"), "2025-01-22")          # the trust's date is not the agreement's
+        self.assertEqual(agreements.signed("Dated as of May 1, 2026", "2025-01-23"), "")  # a date after filing is a typo or a deadline
+
+    def test_both_sides_filing_one_deal(self):
+        body = [f"word{i}" for i in range(3000)]
+        docs = {"buyer": " ".join(body), "seller": " ".join(body + [f"schedule{i}" for i in range(1500)]),
+                "other": " ".join(body[:600] + [f"different{i}" for i in range(2400)])}
+        rows = [{"doc_id": d, "signed": "2026-01-05", "filed": f"2026-01-0{i}", "_sketch": sorted(features.shingles(t.split()))[:features.SKETCH]}
+                for i, (d, t) in enumerate(docs.items(), 6)]
+        features.full.cache_clear()
+        with mock.patch.object(texts, "load", docs.get):
+            self.assertEqual(agreements.same_deal(rows), {"seller": "buyer"})
+
+
 class Clauses(unittest.TestCase):
-    def test_promise_found(self):
-        for s in ("The Company has not included any trade secrets or confidential information in any prompts or inputs "
-                  "into any Generative AI Tools.",
-                  "No employee has input any Company confidential information into any artificial intelligence tool."):
-            self.assertTrue(clauses.no_secrets_promise(s)[0], s)
+    CASES = {
+        "secrets": (
+            "The Company has not included any trade secrets or confidential information in any prompts or inputs into any Generative AI Tools",
+            "No Personal Information has been submitted or made available to any third-party AI Technology"),
+        "ip_creation": ("None of the Owned Intellectual Property was created by or with the use of a generative artificial intelligence tool",
+                        "The Company has not used Generative AI Tools to develop any Owned Intellectual Property"),
+        "training_data": ("The Company has all rights and licenses required to use the Training Data used to train the Company AI Products",),
+        "compliance": ("The Company uses all AI Technologies in compliance with applicable license terms and Laws",)}
+    NEITHER = (
+        "The Company has taken reasonable measures to protect its trade secrets and confidential information",
+        "“AI Tools” means any artificial intelligence tool, including one that complies with law or is trained on confidential inputs",
+        "The Company has provided Parent with copies of all artificial intelligence vendor agreements")
 
-    def test_training_exception(self):
-        promise = "The Company has not included any trade secrets in any prompts or inputs into any Generative AI Tools"
-        self.assertTrue(clauses.no_secrets_promise(promise + ", except where such tools do not train on them.")[1])
-        self.assertFalse(clauses.no_secrets_promise(promise + ". The Company does not train AI models.")[1])
+    def test_each_rule_finds_its_clause(self):
+        for name, sentences in self.CASES.items():
+            for s in sentences:
+                self.assertTrue(clauses.RULES[name](s), f"{name}: {s}")
 
-    def test_other_ai_text_is_not_the_promise(self):
-        for s in ("The Company uses AI Technologies in its products and has not received any claim about them.",
-                  "The Company discloses confidential information to lenders under customary terms."):
-            self.assertFalse(clauses.no_secrets_promise(s)[0], s)
+    def test_other_text_is_not_flagged(self):
+        for s in self.NEITHER:
+            self.assertEqual([n for n, rule in clauses.RULES.items() if rule(s)], [], s)
+
+    def test_company_names_are_not_ai_terms(self):
+        self.assertEqual(clauses.ai_windows("Tempus AI, Inc. and C3 AI Holdings agree to merge.")[1], 0)
+        self.assertEqual(clauses.ai_windows("Tempus AI, Inc. uses AI tools.")[1], 1)
+
+
+class Estimates(unittest.TestCase):
+    def test_correction_adds_back_missed_clauses(self):
+        """100 agreements, 40 mention AI, the rule flags 10; it missed 1 of 10 sampled ones, so 4 of the 40 are added back."""
+        rule = np.array([1] * 10 + [0] * 90)
+        mentions, errors = np.array([1] * 40 + [0] * 60), np.array([1] + [0] * 9)
+        self.assertAlmostEqual(estimate(rule, mentions, errors), 0.14)
+
+    def test_kappa_and_interval_match_textbook_values(self):
+        self.assertAlmostEqual(kappa([(1, 1)] * 20 + [(1, 0)] * 5 + [(0, 1)] * 10 + [(0, 0)] * 15), 0.4)
+        low, high = wilson(8, 10)
+        self.assertAlmostEqual(low, 0.490, 3)
+        self.assertAlmostEqual(high, 0.943, 3)
 
 
 class Ledger(unittest.TestCase):
-    row = {"exact_quote": "not in excess of $2,300,000,000", "max_usd": "2300000000"}
+    row = {"doc_id": "x", "quote": "not in excess of $2,300,000,000", "amount_usd": "2300000000"}
 
     def test_wrong_quote_or_amount_is_caught(self):
         self.assertEqual(deals.problems(self.row, "amount not in  excess of $2,300,000,000."), [])
         self.assertEqual(len(deals.problems(self.row, "amount not in excess of $2,400,000,000.")), 1)
-        self.assertEqual(len(deals.problems(self.row | {"max_usd": "2600000000"}, self.row["exact_quote"])), 1)
+        self.assertEqual(len(deals.problems(self.row | {"amount_usd": "2600000000"}, self.row["quote"])), 1)
+        self.assertEqual(len(deals.problems(self.row | {"purpose_quote": "to buy GPU servers"}, self.row["quote"])), 1)
 
     def test_ledger_amounts_match_their_quotes(self):
         for r in deals.rows():
-            self.assertEqual(deals.problems(r, r["exact_quote"]), [], r["url"])
+            self.assertEqual(deals.problems(r | {"purpose_quote": ""}, r["quote"]), [], r["url"])
+
+    def test_every_deal_was_a_candidate_or_says_otherwise(self):
+        with open(deals.HERE / "data" / "deal_candidates.csv", encoding="utf-8") as f:
+            read = {r["doc_id"] for r in csv.DictReader(f)}
+        self.assertEqual([r["url"] for r in deals.rows() if r["found_by"] == "rule" and r["doc_id"] not in read], [])
+
+
+class Readme(unittest.TestCase):
+    def test_readme_matches_the_data(self):
+        """Every headline number in the README must come from findings.py."""
+        f = findings.compute()
+        text = (deals.HERE / "README.md").read_text(encoding="utf-8")
+        for name, label in (("compliance", "Follows AI laws"), ("secrets", "Keeps sensitive"), ("ip_creation", "Says how AI"), ("training_data", "Covers rights")):
+            line = next(x for x in text.splitlines() if x.startswith(f"| {label}"))
+            years = f["clauses"][name]
+            want = [f"{years[y][0]}%" for y in ("2023", "2024", "2025", "2026")] + [f"{years['2026'][1]}% to {years['2026'][2]}%"]
+            self.assertEqual([c.strip() for c in line.strip("|").split("|")][1:], want)
+        for want in (f"{f['agreements']:,} of them", f"from {f['ai_share']['2023']}% in 2023 to {f['ai_share']['2026']}% in 2026",
+                     f"{f['ai_share_tech']['2024']:.0f}% of agreements filed by tech", f"against {f['ai_share_other']['2024']:.0f}% for all others",
+                     f"others had reached {f['ai_share_other']['2026']:.0f}%", f"would still be {f['ai_share_2026_with_2023_mix']}%",
+                     f"{f['ai_share_jan_oct']['2023']}% in 2023 and {f['ai_share_jan_oct']['2026']}% in 2026",
+                     f"more than {f['firms']['most_by_one_firm']} of the {f['firms']['agreements_since_2024']} found",
+                     f"commit ${f['debt']['total_bn']} billion", f"accounts for ${f['debt']['by_borrower_bn']['CoreWeave']:.1f} billion"):
+            self.assertIn(want, text)
+        self.assertEqual(f["debt"]["contracts"], 17)
 
 
 if __name__ == "__main__":

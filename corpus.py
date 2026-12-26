@@ -1,6 +1,6 @@
 """Build the complete set of acquisition agreements filed with the SEC since 2020.   Usage: python corpus.py list|fetch
 
-list   Ask the search API, month by month, for every document matching any query in QUERIES and keep the EX-2
+list   Ask the search API, week by week, for every document matching any query in QUERIES and keep the EX-2
        exhibits (the slot for acquisition agreements). Output: data/corpus.csv, one row per filed exhibit.
 fetch  Download the text of each one into cache/text (needs SEC_CONTACT).
 Both steps are resumable. No AI term is used to choose documents, so AI wording cannot bias what is included.
@@ -10,13 +10,13 @@ from concurrent.futures import ThreadPoolExecutor
 
 import sec, texts
 from scraper import CACHE, HERE
-from trend import LAST, is_exhibit, list_hits
+from sec import is_exhibit, list_hits
 
-FIRST_YEAR = 2020
+FIRST_YEAR, LAST = 2020, (2026, 10)
 CORPUS = HERE / "data" / "corpus.csv"
 LISTS = CACHE / "corpus"
 SIGNED = '"in witness whereof"'
-QUERIES = (  # chosen on a test week: together they returned every acquisition agreement that nine broader queries found
+QUERIES = (  # chosen on a test week; validation/coverage.py measures what they miss
     '"agreement and plan of merger"', '"business combination agreement"', f'"purchase agreement" {SIGNED}',
     f'"closing" {SIGNED}', '"representations and warranties" "purchaser"')
 WEEKS = ((1, 8), (9, 16), (17, 24), (25, 31))

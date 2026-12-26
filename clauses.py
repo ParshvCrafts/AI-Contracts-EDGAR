@@ -96,6 +96,7 @@ def ai_windows(text):
     skip = [m.span() for p in (COMPANY_NAME, TRANSLATION) for m in p.finditer(text)]
     spans = sorted(m.span() for p in (AI, AI_CAPS) for m in p.finditer(text)
                    if not any(a <= m.start() < b for a, b in skip))
+    count = sum(i == 0 or a >= spans[i - 1][1] for i, (a, _) in enumerate(spans))   # "AI tools" matches both patterns: one mention
     out = []
     for a, b in spans:
         a, b = max(0, a - WINDOW), b + WINDOW
@@ -103,7 +104,7 @@ def ai_windows(text):
             out[-1][1] = max(b, out[-1][1])
         else:
             out.append([a, b])
-    return [text[a:b] for a, b in out], len(spans)
+    return [text[a:b] for a, b in out], count
 
 
 def measure(row):

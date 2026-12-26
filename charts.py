@@ -4,24 +4,26 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-import deals
-from scraper import HERE, OUT
+import findings
+from scraper import HERE
 
 ASSETS = HERE / "docs" / "assets"
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 plt.rcParams.update({"font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 12, "text.color": INK,
                      "axes.edgecolor": GRID, "xtick.color": MUTED, "ytick.color": MUTED, "axes.axisbelow": True})
+SOURCE = "Source: {:,} unique acquisition agreements filed with the SEC, by signing date. 2026 covers January to October."
 
 
-def canvas(title, subtitle, source, size=(10, 5.6), left=.07):
-    fig, ax = plt.subplots(figsize=size)
-    fig.subplots_adjust(left=left, right=.95, top=.80, bottom=.15)
+def canvas(title, subtitle, source, size=(10, 5.6), left=.07, cols=1):
+    fig, ax = plt.subplots(1, cols, figsize=size, sharey=True)
+    fig.subplots_adjust(left=left, right=.95, top=.82 if cols == 1 else .72, bottom=.15, wspace=.12)
     fig.text(.03, .93, title, fontsize=17, fontweight="bold")
     fig.text(.03, .875, subtitle, fontsize=12, color=MUTED)
     fig.text(.03, .03, source, fontsize=9.5, color=MUTED)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(length=0)
+    for a in fig.axes:
+        a.spines[["top", "right", "left"]].set_visible(False)
+        a.tick_params(length=0)
     return fig, ax
 
 
@@ -30,67 +32,64 @@ def save(fig, name):
     plt.close(fig)
 
 
-def merger_shares():
-    """% of merger agreements filed each year that contain a phrase."""
-    t = pd.read_csv(OUT / "trend_merger.csv", keep_default_na=False)
-    t = t.assign(year=t.month.str[:4].astype(int)).pivot_table(index="year", columns="phrase", values="exhibits", aggfunc="sum")
-    return t.div(t["all"], axis=0) * 100
-
-
-def trend_chart():
-    s = merger_shares().loc[2015:]
-    fig, ax = canvas("AI went from absent to more than 1 in 4 SEC-filed merger agreements",
-                     "Share of merger agreements filed each year that contain each phrase",
-                     "All EX-2 merger agreements in SEC EDGAR full-text search, Jan 2015 to Oct 2026 (*n = 731). "
-                     "\u201cOpen source\u201d is a comparison phrase.", left=.07)
-    for phrase, color, offset in (("open source", ORANGE, (0, 12)), ("artificial intelligence", BLUE, (-32, -12))):
-        ax.plot(s.index, s[phrase], color=color, lw=2.5, solid_capstyle="round")
-        ax.plot(2026, s[phrase][2026], "o", ms=9, color=color, mec="white", mew=2, clip_on=False, zorder=5)
-        ax.annotate(f"\u201c{phrase}\u201d {s[phrase][2026]:.0f}%", (2026, s[phrase][2026]), offset,
-                    textcoords="offset points", ha="right", fontweight="bold")
-    ax.set(xlim=(2014.8, 2026.2), ylim=(0, 50), xticks=range(2015, 2027), yticks=range(0, 51, 10))
-    ax.set_xticklabels([*map(str, range(2015, 2026)), "2026*"])
-    ax.yaxis.set_major_formatter("{x:.0f}%")
+def spread_chart(f):
+    fig, ax = canvas("AI wording started with tech filers, then spread to others", 'Share of acquisition agreements that mention "artificial intelligence"',
+                     SOURCE.format(f["agreements"]) + " Tech = industry code of the filer.")
+    fig.subplots_adjust(right=.80)
+    years = list(f["ai_share"])
+    for key, label, color in (("ai_share_tech", "Tech filers", ORANGE), ("ai_share_other", "All other filers", BLUE)):
+        y = [f[key][k] for k in years]
+        ax.plot(years, y, color=color, lw=2.2, marker="o", ms=7, mec="white", mew=1.5)
+        ax.annotate(f"{label}\n{y[-1]:.0f}%", (years[-1], y[-1]), xytext=(12, 0), textcoords="offset points", va="center", fontweight="bold")
+        for i in (4, 5):
+            ax.annotate(f"{y[i]:.0f}%", (years[i], y[i]), xytext=(0, 9 if color == ORANGE else -18), textcoords="offset points", ha="center", color=MUTED, fontsize=10.5)
+    ax.set_ylim(0, 60)
+    ax.set_yticks(range(0, 61, 20), [f"{v}%" for v in range(0, 61, 20)])
     ax.grid(axis="y", color=GRID, lw=.8)
-    save(fig, "merger-ai-trend.png")
+    save(fig, "ai-spread.png")
 
 
-def secrets_chart():
-    c = pd.read_csv(OUT / "merger_ai_clauses.csv", keep_default_na=False)
-    g = (c.no_secrets_in_ai_tools != "").groupby(c.filed.str[:4]).agg(["sum", "size"])
-    fig, ax = canvas("A new contract clause: keep secrets out of AI tools",
-                     "Share of acquisition agreements with 5+ AI mentions that restrict putting secrets into AI tools",
-                     "346 unique agreements filed with the SEC. *Through October 2026. Clauses found by a text rule.")
-    share = g["sum"] / g["size"] * 100
-    ax.bar(range(len(g)), share, width=.32, color=BLUE)
-    for i, (n, size) in enumerate(g.itertuples(index=False)):
-        ax.text(i, share.iloc[i] + 1, f"{share.iloc[i]:.0f}%", ha="center", fontweight="bold", fontsize=14)
-    ax.set(ylim=(0, 45), yticks=[], xticks=range(len(g)))
-    ax.set_xticklabels([f"{y}{'*' if y == '2026' else ''}\n{n} of {size}" for y, (n, size) in zip(g.index, g.itertuples(index=False))])
-    save(fig, "secrets-clause.png")
+def clause_chart(f):
+    names = {"compliance": "Follows AI laws,\nlicenses or policies", "secrets": "Keeps secrets\nout of AI tools", "ip_creation": "How AI was used\nto create IP",
+             "training_data": "Rights to AI\ntraining data"}
+    fig, axes = canvas("Four AI clauses that were almost absent in 2023", "Estimated share of all acquisition agreements with each clause; lines show 95% intervals",
+                       SOURCE.format(f["agreements"]), cols=4)
+    for ax, (key, label) in zip(axes, names.items()):
+        years, est = list(f["clauses"][key]), list(f["clauses"][key].values())
+        y = [e[0] for e in est]
+        ax.bar(years, y, width=.62, color=BLUE)
+        ax.errorbar(years, y, yerr=[[e[0] - e[1] for e in est], [e[2] - e[0] for e in est]], fmt="none", ecolor=INK, elinewidth=1.1, capsize=2.5)
+        ax.set_title(label, loc="left", fontsize=12, fontweight="bold", pad=10)
+        ax.annotate(f"{y[-1]:.0f}%", (years[-1], est[-1][2]), xytext=(0, 5), textcoords="offset points", ha="center", fontweight="bold")
+        ax.grid(axis="y", color=GRID, lw=.8)
+        ax.set_ylim(0, 27)
+        ax.set_yticks([0, 10, 20], ["0%", "10%", "20%"])
+        ax.set_xticks(range(4), ["’23", "’24", "’25", "’26"])
+    save(fig, "ai-clauses.png")
 
 
-def loans_chart():
-    rows = sorted((r for r in deals.rows() if r["type"] == "GPU loan"), key=lambda r: r["agreement_date"], reverse=True)
-    total = sum(int(r["max_usd"]) for r in rows) / 1e9
-    fig, ax = canvas(f"${total:.1f} billion of loans to finance AI servers, from {len(rows)} filed contracts",
-                     "Amount committed in each credit agreement, by signing date ($ billions)",
-                     "Commitments, not amounts drawn. Two Aug 2026 Nscale copies are unsigned. Only loans whose full contract was filed on SEC EDGAR and found by this search.",
-                     size=(10, 6.2), left=.13)
-    colors = {"CoreWeave": BLUE, "Nscale": ORANGE, "IREN": AQUA}
-    for i, r in enumerate(rows):
-        v = int(r["max_usd"]) / 1e9
-        ax.barh(i, v, height=.55, color=colors[r["recipient"]])
-        ax.text(v + .1, i, f"{v:.1f}", va="center", fontweight="bold")
-    ax.set(yticks=range(len(rows)), xticks=[], xlim=(0, 9.2))
+def debt_chart(f):
+    d = pd.read_csv(HERE / "data" / "deals.csv", dtype={"signed": str})
+    d = d[(d.category == "compute_debt") & (d.amount_usd >= 1e9)].sort_values(["signed", "amount_usd"]).reset_index(drop=True)
+    total, n = f["debt"]["total_bn"], f["debt"]["contracts"]
+    fig, ax = canvas(f"${total:.0f} billion in loans and notes for AI computing", f"Debt contracts of $1 billion or more, in billions of dollars. These are {len(d)} of the {n} contracts in the total.",
+                     "Source: 209 computing contracts chosen by a fixed rule. Amounts committed at signing, not drawn.",
+                     size=(10, 1.9 + .42 * len(d)), left=.28)
+    top = {b: c for b, c in zip(d.groupby("recipient").amount_usd.sum().sort_values(ascending=False).index, (BLUE, ORANGE, AQUA))}
+    ax.barh(d.index, d.amount_usd / 1e9, height=.64, color=[top.get(r, "#9a9a9a") for r in d.recipient])
+    when = pd.to_datetime(d.signed.str[:7]).dt.strftime("%b %Y")
+    ax.set_yticks(d.index, [f"{r}, {w}" for r, w in zip(d.recipient, when)], color=INK, fontsize=11)
+    ax.invert_yaxis()
+    for i, v in enumerate(d.amount_usd / 1e9):
+        ax.annotate(f"{v:.1f}", (v, i), xytext=(6, 0), textcoords="offset points", va="center")
+    ax.set_xticks([])
     ax.spines["bottom"].set_visible(False)
-    ax.set_yticklabels([pd.Timestamp(r["agreement_date"]).strftime("%b %Y") for r in rows], color=INK)
-    ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in colors.values()], colors, frameon=False, loc="lower right",
-              title="Borrower", title_fontproperties={"weight": "bold"}, alignment="left")
-    save(fig, "gpu-loans.png")
+    save(fig, "compute-debt.png")
 
 
 if __name__ == "__main__":
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    trend_chart(), secrets_chart(), loans_chart()
-    print(merger_shares().round(1).to_string())
+    f = findings.compute()
+    spread_chart(f)
+    clause_chart(f)
+    if "debt" in f:
+        debt_chart(f)
