@@ -106,7 +106,7 @@ def doc_type(h):
 
 
 PRIORITY_OF = {"Contract exhibit": 2, "Merger/acquisition exhibit": 2, "Fund/ownership filing": 4}  # else 3
-FAMILY_ORDER = ["MSA", "LICENSE", "DEAL", "PARTY", "STACK"]
+FAMILY_ORDER = ["MSA", "SERVICE", "LICENSE", "DEAL", "PARTY", "STACK"]
 
 
 def cmd_build():
@@ -135,7 +135,7 @@ def cmd_build():
         ms = sorted(matches[did])                       # best match = most important family, lowest ID
         _, qid, fam, q = ms[0]
         kind = doc_type(h)
-        prio = 1 if kind == "Contract exhibit" and any(m[2] == "MSA" for m in ms) else PRIORITY_OF.get(kind, 3)
+        prio = 1 if kind == "Contract exhibit" and any(m[2] in ("MSA", "SERVICE") for m in ms) else PRIORITY_OF.get(kind, 3)
         adsh, fname = did.split(":", 1)
         folder = f"https://www.sec.gov/Archives/edgar/data/{int(h['cik'] or 0)}/{adsh.replace('-', '')}/"
         # 2001-era hits named like "0012.txt" are index-only fragments (404 on the archive): link the filing index

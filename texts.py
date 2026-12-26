@@ -58,14 +58,13 @@ def save(row):
     tmp.replace(p)
 
 
-if __name__ == "__main__":
-    sec.require_contact()
+def download(rows):
+    """Fetch every row not already in cache/text. Stops early if the SEC starts refusing."""
     TEXTS.mkdir(parents=True, exist_ok=True)
-    rows = [r for r in contracts() if not r["url"].endswith("-index.htm")]
     todo = [r for r in rows if not path(r["doc_id"]).exists()]
     print(f"{len(rows)} contracts, {len(todo)} to download", flush=True)
     failed = []
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(8) as ex:
         for i, err in enumerate(ex.map(save, todo), 1):
             if err:
                 failed.append(err)
@@ -75,3 +74,8 @@ if __name__ == "__main__":
             if i % 250 == 0:
                 print(f"{i}/{len(todo)}", flush=True)
     print(f"done, {len(failed)} failed", *failed, sep="\n")
+
+
+if __name__ == "__main__":
+    sec.require_contact()
+    download([r for r in contracts() if not r["url"].endswith("-index.htm")])

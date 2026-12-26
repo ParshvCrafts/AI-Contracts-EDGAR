@@ -66,6 +66,8 @@ MSA_TERMS = [
     "platform agreement", "outsourcing agreement", "hosting agreement", "colocation agreement",
     "lease agreement", "capacity agreement",
 ]
+# Added 2026-12-25: a check against 27 known contracts showed these titles were missing.
+SERVICE_TERMS = ["service agreement", "service contract", "cooperation agreement"]
 # Standalone phrases specific enough to search without pairing.
 MSA_PHRASES = [
     "AI services agreement", "artificial intelligence services agreement", "GPU services agreement",
@@ -143,7 +145,7 @@ STACK_CONTRACTS = [
 ]
 
 
-# --- Narrowed queries: these 30 returned >=10,000 hits in run 3 (the API's cap), so their
+# --- Narrowed queries: these 33 returned >=10,000 hits (the API's cap), so their
 # results were incomplete and they were skipped. Each now gets a third phrase, "in witness
 # whereof": the signature-block wording found in almost every signed contract. This keeps
 # only documents that ARE contracts (not 10-Ks or fund reports that mention both terms).
@@ -161,6 +163,8 @@ NARROWED = {
     '"agreement and plan of merger" "machine learning"', '"merger agreement" "artificial intelligence"',
     '"merger agreement" "machine learning"', '"stock purchase agreement" "artificial intelligence"',
     '"xAI"', '"CoreWeave"', '"Nebius"', '"Applied Digital"', '"Core Scientific"', '"TeraWulf"',
+    '"service agreement" "artificial intelligence"', '"service agreement" "machine learning"',
+    '"service contract" "artificial intelligence"',
     '"Cipher Mining"', '"Hut 8"', '"Bit Digital"', '"Galaxy Digital"',
 }
 
@@ -177,6 +181,7 @@ def build_queries():
         ("DEAL", [(a, b) for a in DEAL_TERMS for b in AI_SHORT]),
         ("PARTY", [(p,) for p in PARTIES]),
         ("STACK", [(a, b) for a in STACK_TERMS for b in STACK_CONTRACTS]),
+        ("SERVICE", [(a, b) for a in SERVICE_TERMS for b in AI_ALL]),   # last, so earlier query IDs do not move
     ]
     out, seen = [], set()
     for family, combos in plan:

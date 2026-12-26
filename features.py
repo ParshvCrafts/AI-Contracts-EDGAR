@@ -6,6 +6,9 @@ Every column is a count or a pattern match on the text, so any value can be chec
 import csv, re, zlib
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+
+import numpy as np
 
 import texts
 from scraper import OUT
@@ -74,8 +77,17 @@ def measure(doc_id):
             "_sketch": sorted(shingles(ws))[:SKETCH]}
 
 
+@lru_cache(maxsize=400)                                # sorted uint32 arrays: ~200 KB per long agreement
 def full(doc_id):
-    return shingles(words(texts.load(doc_id)))
+    s = shingles(words(texts.load(doc_id)))
+    return np.sort(np.fromiter(s, dtype=np.uint32, count=len(s)))
+
+
+def similarity(a, b):
+    """Jaccard similarity of two documents: shared share of all distinct five-word sequences."""
+    A, B = full(a), full(b)
+    both = len(np.intersect1d(A, B, assume_unique=True))
+    return both / (len(A) + len(B) - both)
 
 
 def copies(sketches, rank):
@@ -95,14 +107,10 @@ def copies(sketches, rank):
         if n * 2 >= SKETCH:
             mates[a].add(b)
             mates[b].add(a)
-    cache, kept = {}, {}
+    kept = {}
     for d in sorted(sketches, key=rank):               # earliest filing first: it becomes the kept copy
         for m in sorted((m for m in mates[d] if rank(m) < rank(d) and m not in kept), key=rank):
-            for x in (d, m):
-                if x not in cache:
-                    cache[x] = full(x)
-            A, B = cache[d], cache[m]
-            if len(A & B) / len(A | B) >= SAME:
+            if similarity(d, m) >= SAME:
                 kept[d] = m
                 break
     return kept

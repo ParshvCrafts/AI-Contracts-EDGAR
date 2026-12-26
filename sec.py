@@ -3,7 +3,7 @@ import json, os, sys, threading, time, urllib.error, urllib.parse, urllib.reques
 
 SEARCH = "https://efts.sec.gov/LATEST/search-index"
 MIN_GAP = 0.15                   # seconds between requests across all threads (SEC allows 10/s)
-RETRIES = 6
+RETRIES = 8                      # the search API fails at random (~10% HTTP 500), so retry soon, then back off
 _lock, _next = threading.Lock(), 0.0
 
 
@@ -40,7 +40,7 @@ def fetch(url):
             err = repr(e)
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             err = repr(e)
-        time.sleep(2 ** (attempt + 1))
+        time.sleep(2 ** attempt / 2)
     raise RuntimeError(f"failed after {RETRIES} tries: {url} ({err})")
 
 
@@ -56,5 +56,5 @@ def search(q, start, end, frm=0):
             data = {}
         if "hits" in data:
             return data
-        time.sleep(2 ** (attempt + 1))
+        time.sleep(2 ** attempt / 2)
     raise RuntimeError(f"search returned no result object: {url}")
