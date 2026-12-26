@@ -6,11 +6,13 @@ What do AI deals look like on paper? Companies talk about AI in press releases, 
 
 ## What I found
 
+> **Revision in progress (December 2026).** A review found that the clause rule in finding 2 misses some clauses, so its percentages are too low, and that finding 1 counts repeat filings of the same agreement. Both are being re-measured on a complete, deduplicated set of agreements.
+
 **1. AI is becoming a standard topic in merger agreements.** The phrase "artificial intelligence" appeared in 2% of merger agreements filed in 2023, 6% in 2024, 16% in 2025 and 28% in 2026 (203 of 731, through October). "Open source", an older tech phrase used for comparison, went from 29% to 36% over the same years, so a shift toward tech deals is unlikely to explain most of the jump.
 
-Other business contracts have barely changed. Among about 8,600 material contracts (supply, service, loan and employment agreements and similar) filed in February, May and August 2026, fewer than 1% mention artificial intelligence. Merger agreements are longer and cover more topics, which explains part of the gap. Even so, AI shows up when a company is bought far more than in its everyday contracts.
+Other business contracts started much lower and are still low. Among about 8,600 material contracts (supply, service, loan and employment agreements and similar) filed in February, May and August 2026, 0.9% mention artificial intelligence, up from 0.2% in 2023. Merger agreements are longer and cover more topics, which explains part of the gap. Even so, AI shows up when a company is bought far more than in its everyday contracts.
 
-**2. A new clause restricts putting secrets into AI tools.** I looked at merger and acquisition agreements with at least five AI mentions. In 2023, 0 of 16 had a clause against putting confidential information into AI tools. In 2026, 69 of 185 (37%) did. Many use nearly the same words, which suggests the clause is spreading through law firms' templates. It is often qualified: at least 40 of the 91 agreements allow tools that don't train on or keep the input.
+**2. A new clause restricts putting secrets into AI tools.** I looked at merger and acquisition agreements with at least five AI mentions. In 2023, 0 of 16 had a clause against putting confidential information into AI tools. In 2026, at least 69 of 185 (37%) did. Many use nearly the same words. It is often qualified: at least 40 of the 91 agreements allow tools that don't train on or keep the input.
 
 ![Bar chart: share of acquisition agreements with five or more AI mentions that restrict putting secrets into AI tools, 0% in 2023, 4% in 2024, 21% in 2025, 37% in 2026](docs/assets/secrets-clause.png)
 
@@ -18,7 +20,7 @@ Other business contracts have barely changed. Among about 8,600 material contrac
 
 ![Bar chart: ten GPU loans by signing date, from $2.3 billion in July 2023 to $1.9 billion in August 2026, the largest $8.5 billion](docs/assets/gpu-loans.png)
 
-**4. Customers and suppliers are financing each other.** Normally a customer pays its supplier after delivery. Several AI contracts work differently:
+**4. Some AI customers and suppliers also finance their business partners.** Normally a customer pays its supplier after delivery. These selected contracts work differently:
 
 ```mermaid
 flowchart LR
