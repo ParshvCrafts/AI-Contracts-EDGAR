@@ -1,95 +1,100 @@
-"""Draw the README charts from output/ and data/.   Usage: python charts.py   (offline, seconds)"""
+"""Draw the four charts from output/ and data/.   Usage: python charts.py   (offline, seconds)
+
+Square, 2160 x 2160 pixels, with text large enough to read on a phone. Intervals and caveats are in the README.
+"""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import pandas as pd
 
 import findings
 from scraper import HERE
 
 ASSETS = HERE / "docs" / "assets"
-INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-plt.rcParams.update({"font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 12, "text.color": INK,
-                     "axes.edgecolor": GRID, "xtick.color": MUTED, "ytick.color": MUTED, "axes.axisbelow": True})
-SOURCE = "Source: {:,} unique acquisition agreements filed with the SEC, by signing date. 2026 covers January to October."
+INK, MUTED, GRID, PALE = "#191919", "#5c5c5c", "#e4e4e4", "#b9bec6"
+BLUE, ORANGE = "#257de0", "#f47230"
+TITLE, TEXT, NUMBER = 31, 20, 25
+plt.rcParams.update({"font.family": ["Segoe UI", "DejaVu Sans"], "font.size": TEXT, "text.color": INK, "axes.edgecolor": GRID,
+                     "xtick.color": MUTED, "ytick.color": INK, "axes.axisbelow": True})
 
 
-def canvas(title, subtitle, source, size=(10, 5.6), left=.07, cols=1):
-    fig, ax = plt.subplots(1, cols, figsize=size, sharey=True)
-    fig.subplots_adjust(left=left, right=.95, top=.82 if cols == 1 else .72, bottom=.15, wspace=.12)
-    fig.text(.03, .93, title, fontsize=17, fontweight="bold")
-    fig.text(.03, .875, subtitle, fontsize=12, color=MUTED)
-    fig.text(.03, .03, source, fontsize=9.5, color=MUTED)
-    for a in fig.axes:
-        a.spines[["top", "right", "left"]].set_visible(False)
-        a.tick_params(length=0)
+def canvas(title, subtitle, left=.07, right=.93, bottom=.1):
+    fig, ax = plt.subplots(figsize=(9, 9))
+    fig.subplots_adjust(left=left, right=right, top=.72, bottom=bottom)
+    fig.text(.07, .94, title, fontsize=TITLE, fontweight="bold", va="top", linespacing=1.15)
+    fig.text(.07, .805, subtitle, fontsize=TEXT, color=MUTED, va="top")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(length=0)
     return fig, ax
 
 
 def save(fig, name):
-    fig.savefig(ASSETS / name, dpi=160, facecolor="white")
+    fig.savefig(ASSETS / name, dpi=240, facecolor="white")
     plt.close(fig)
 
 
-def spread_chart(f):
-    fig, ax = canvas("AI wording took off in tech deals first, then spread", 'Share of acquisition agreements that mention "artificial intelligence"',
-                     SOURCE.format(f["agreements"]) + " Tech = industry code of the filer.")
-    fig.subplots_adjust(right=.80)
-    years = list(f["ai_share"])
-    for key, label, color in (("ai_share_tech", "Tech filers", ORANGE), ("ai_share_other", "All other filers", BLUE)):
-        y = [f[key][k] for k in years]
-        ax.plot(years, y, color=color, lw=2.2, marker="o", ms=7, mec="white", mew=1.5)
-        ax.annotate(f"{label}\n{y[-1]:.0f}%", (years[-1], y[-1]), xytext=(12, 0), textcoords="offset points", va="center", fontweight="bold")
-        for i in (4, 5):
-            ax.annotate(f"{y[i]:.0f}%", (years[i], y[i]), xytext=(0, 9 if color == ORANGE else -18), textcoords="offset points", ha="center", color=MUTED, fontsize=10.5)
-    ax.set_ylim(0, 60)
-    ax.set_yticks(range(0, 61, 20), [f"{v}%" for v in range(0, 61, 20)])
-    ax.grid(axis="y", color=GRID, lw=.8)
-    save(fig, "ai-spread.png")
+def growth_chart(f):
+    share = {y: v for y, v in f["ai_share"].items()}
+    fig, ax = canvas("AI is now in about 1 in 3\nacquisition agreements", "Share that mention “artificial intelligence”")
+    ax.bar(list(share), list(share.values()), width=.72, color=[BLUE if y == "2026" else PALE for y in share])
+    for y, v in share.items():
+        ax.annotate(f"{v:.0f}%" if v >= 1 else "<1%", (y, v), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=NUMBER, fontweight="bold")
+    ax.set_yticks([])
+    ax.set_ylim(0, 36)
+    save(fig, "ai-growth.png")
 
 
 def clause_chart(f):
-    names = {"compliance": "Follows AI laws,\nlicenses or policies", "secrets": "Limits secrets\nin AI tools", "ip_creation": "How AI was used\nto create IP",
-             "training_data": "Rights to AI\ntraining data"}
-    fig, axes = canvas("Four AI clauses that were almost absent in 2023", "Estimated share of all acquisition agreements with each clause; lines show 95% intervals",
-                       SOURCE.format(f["agreements"]), cols=4)
-    for ax, (key, label) in zip(axes, names.items()):
-        years, est = list(f["clauses"][key]), list(f["clauses"][key].values())
-        y = [e[0] for e in est]
-        ax.bar(years, y, width=.62, color=BLUE)
-        ax.errorbar(years, y, yerr=[[e[0] - e[1] for e in est], [e[2] - e[0] for e in est]], fmt="none", ecolor=INK, elinewidth=1.1, capsize=2.5)
-        ax.set_title(label, loc="left", fontsize=12, fontweight="bold", pad=10)
-        ax.annotate(f"{y[-1]:.0f}%", (years[-1], est[-1][2]), xytext=(0, 5), textcoords="offset points", ha="center", fontweight="bold")
-        ax.grid(axis="y", color=GRID, lw=.8)
-        ax.set_ylim(0, 27)
-        ax.set_yticks([0, 10, 20], ["0%", "10%", "20%"])
-        ax.set_xticks(range(4), ["’23", "’24", "’25", "’26"])
+    names = {"compliance": "Follows AI laws and policies", "ip_creation": "How AI was used to create IP", "secrets": "Limits secrets in AI tools",
+             "training_data": "Rights to AI training data"}
+    fig, ax = canvas("Buyers now want\npromises about AI", "Share of acquisition agreements with each clause", bottom=.05)
+    for i, (key, label) in enumerate(names.items()):
+        old, new = (f["clauses"][key][y][0] for y in ("2023", "2026"))
+        ax.text(0, i - .36, label, fontweight="bold", va="center")
+        ax.barh(i, new, height=.34, color=BLUE)
+        ax.barh(i + .29, old, height=.14, color=PALE)
+        ax.text(new + .4, i, f"{new:.0f}% in 2026", va="center", fontsize=NUMBER - 2, fontweight="bold")
+        ax.text(old + .4, i + .29, "under 1% in 2023" if old < 1 else f"{old:.0f}% in 2023", va="center", fontsize=TEXT - 2, color=MUTED)
+    ax.set_xlim(0, 28)
+    ax.set_ylim(3.5, -.55)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.spines["bottom"].set_visible(False)
     save(fig, "ai-clauses.png")
 
 
+def spread_chart(f):
+    fig, ax = canvas("AI took off in tech deals,\nthen spread", "Agreements that mention “artificial intelligence”", left=.12, right=.72)
+    years = list(f["ai_share"])[3:]
+    for key, label, color, dx, dy in (("ai_share_tech", "Tech\ncompanies", ORANGE, -34, 8), ("ai_share_other", "Everyone\nelse", BLUE, 6, -36)):
+        y = [f[key][k] for k in years]
+        ax.plot(years, y, color=color, lw=5, marker="o", ms=13, mec="white", mew=2.5, clip_on=False)
+        for x, v in zip(years[:-1], y):
+            ax.annotate(f"{v:.0f}%", (x, v), xytext=(dx, dy), textcoords="offset points", ha="center", color=MUTED)
+        ax.annotate(f"{y[-1]:.0f}%", (years[-1], y[-1]), xytext=(18, 0), textcoords="offset points", va="center", fontsize=NUMBER, fontweight="bold", annotation_clip=False)
+        ax.annotate(label, (years[-1], y[-1]), xytext=(78, 0), textcoords="offset points", va="center", annotation_clip=False)
+    ax.set_ylim(-4, 54)
+    ax.set_yticks([])
+    save(fig, "ai-spread.png")
+
+
 def debt_chart(f):
-    d = pd.read_csv(HERE / "data" / "deals.csv", dtype={"signed": str})
-    d = d[(d.category == "compute_debt") & (d.amount_usd >= 1e9)].sort_values(["signed", "amount_usd"]).reset_index(drop=True)
-    total, n = f["debt"]["total_bn"], f["debt"]["contracts"]
-    fig, ax = canvas(f"${total:.0f} billion in loans and notes for AI computing", f"Debt contracts of $1 billion or more, in billions of dollars. These are {len(d)} of the {n} contracts in the total.",
-                     "Source: 209 computing contracts chosen by a fixed rule. Amounts agreed at signing, not drawn. Four Nscale contracts ($4.1 billion) were filed unsigned.",
-                     size=(10, 1.9 + .42 * len(d)), left=.28)
-    top = {b: c for b, c in zip(d.groupby("recipient").amount_usd.sum().sort_values(ascending=False).index, (BLUE, ORANGE, AQUA))}
-    ax.barh(d.index, d.amount_usd / 1e9, height=.64, color=[top.get(r, "#9a9a9a") for r in d.recipient])
-    when = pd.to_datetime(d.signed.str[:7]).dt.strftime("%b %Y")
-    ax.set_yticks(d.index, [f"{r}, {w}" for r, w in zip(d.recipient, when)], color=INK, fontsize=11)
+    debt = f["debt"]
+    fig, ax = canvas(f"${debt['total_bn']:.0f} billion in debt\nfor AI computing", "Loans and notes in SEC filings", left=.27, bottom=.07)
+    names, values = list(debt["by_borrower_bn"]), list(debt["by_borrower_bn"].values())
+    ax.barh(names, values, height=.6, color=[BLUE] + [PALE] * (len(names) - 1))
+    for i, v in enumerate(values):
+        ax.annotate(f"${v:.1f}B", (v, i), xytext=(9, 0), textcoords="offset points", va="center", fontsize=NUMBER, fontweight="bold")
     ax.invert_yaxis()
-    for i, v in enumerate(d.amount_usd / 1e9):
-        ax.annotate(f"{v:.1f}", (v, i), xytext=(6, 0), textcoords="offset points", va="center")
+    ax.set_xlim(0, max(values) * 1.22)
     ax.set_xticks([])
+    ax.tick_params(axis="y", labelsize=TEXT + 1)
     ax.spines["bottom"].set_visible(False)
     save(fig, "compute-debt.png")
 
 
 if __name__ == "__main__":
     f = findings.compute()
-    spread_chart(f)
+    growth_chart(f)
     clause_chart(f)
-    if "debt" in f:
-        debt_chart(f)
+    spread_chart(f)
+    debt_chart(f)

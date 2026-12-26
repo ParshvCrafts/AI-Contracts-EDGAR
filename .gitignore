@@ -4,8 +4,6 @@ cache/
 .env*
 *.log
 # private working notes never go in this repo
-CLAUDE.md
-AGENTS.md
 notes/
 # large files that scraper.py rebuilds
 output/documents.csv

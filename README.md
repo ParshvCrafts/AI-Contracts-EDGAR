@@ -2,13 +2,15 @@
 
 What does AI look like in real contracts? This project collects the acquisition agreements that U.S. companies filed with the SEC since 2020, 5,779 of them after removing repeats, and measures which AI clauses they contain and how fast those clauses are spreading.
 
-![Bar charts: the estimated share of acquisition agreements with each of four AI clauses rose from under 1% in 2023 to between 12% and 20% in 2026](docs/assets/ai-clauses.png)
+<img src="docs/assets/ai-growth.png" width="560" alt="Bar chart: the share of acquisition agreements that mention artificial intelligence rose from under 1% in 2020 to 4% in 2023 and 32% in 2026">
 
 ## What I found
 
 **1. Buyers now ask sellers for specific promises about AI.** Four kinds of AI clause were almost absent in 2023. In 2026, about 1 in 5 acquisition agreements says the company follows AI laws, licenses or policies. About 1 in 7 has a promise or policy about keeping sensitive information out of AI tools, usually with exceptions. This one is from [the agreement to buy KalVista Pharmaceuticals](https://www.sec.gov/Archives/edgar/data/1348911/000114036126017656/ef20071670_ex2-1.htm):
 
 > Since January 1, 2023, no Acquired Corporation has included or includes any Trade Secret, Personal Data, material confidential or proprietary information of any Acquired Corporation, or of any third party to which any Acquired Corporation is under an obligation of confidentiality, in any prompts or inputs into any Artificial Intelligence Tools, except in cases where such Artificial Intelligence Tools do not use such prompts or inputs to train such Artificial Intelligence Tools [...]
+
+<img src="docs/assets/ai-clauses.png" width="560" alt="Bar chart, 2026 shares: follows AI laws and policies 20%, how AI was used to create IP 14%, limits secrets in AI tools 14%, rights to AI training data 12%. All were under 1% in 2023">
 
 | Clause | 2023 | 2024 | 2025 | 2026 | 95% interval, 2026 |
 |---|---|---|---|---|---|
@@ -21,13 +23,13 @@ The sensitive-information clause is not tied to one law firm. The 138 agreements
 
 **2. AI wording took off in tech deals first, then spread.** In 2024, 34% of agreements filed by tech companies mentioned "artificial intelligence", against 7% for all others. By 2026 the others had reached 31%. Across all agreements the share went from 4.0% in 2023 to 32.4% in 2026.
 
-![Line chart: tech filers go from 7% in 2023 to 34% in 2024, 49% in 2025 and 40% in 2026; all other filers rise from 4% to 31%](docs/assets/ai-spread.png)
+<img src="docs/assets/ai-spread.png" width="560" alt="Line chart, 2023 to 2026: tech companies 7%, 34%, 49%, 40%; everyone else 4%, 7%, 17%, 31%">
 
 A change in the kinds of deals does not explain it. With the 2023 mix of tech and other filers, deal types and document lengths, the 2026 share would still be 29.0%. "Open source", an older tech phrase, stayed between 40% and 44% from 2023 to 2026.
 
 **3. AI computing is being built with very large debts.** Fifteen filed contracts set out $37.3 billion in loans and notes to buy or build AI computing. CoreWeave accounts for $27.8 billion of it. Four Nscale contracts, worth $4.1 billion, were filed without signatures.
 
-![Bar chart: twelve debt contracts of $1 billion or more, the largest $8.5 billion to CoreWeave in March 2026](docs/assets/compute-debt.png)
+<img src="docs/assets/compute-debt.png" width="560" alt="Bar chart of AI computing debt: CoreWeave $27.8 billion, Nscale $5.5 billion, IREN $3.6 billion, SharonAI $0.4 billion">
 
 **4. Some AI companies put money or stock into their own customers and suppliers.** In these cases the filings show both the financing and the business relationship:
 
@@ -60,7 +62,7 @@ Four choices matter most:
 - **AI terms are never used to choose agreements.** The corpus is built from general deal wording, so searching for AI cannot inflate the shares.
 - **One deal counts once.** The same agreement is often filed by both companies, attached again later, or restated. Of the full-length agreements, 36% were repeats.
 - **Every rule has a measured error rate.** The rules were written on 100 agreements, frozen, then scored on 200 others. The sensitive-information rule is right 92% of the time it fires and finds 77% of the clauses. The shares above are corrected for these errors.
-- **Deals were not picked by hand.** A fixed rule lists 209 computing contracts, and each one was reviewed. Each has an exact quote that `deals.py` checks against the filing. The one amount a script cannot confirm is explained in the method.
+- **Deals were not picked by hand.** A fixed rule lists 209 computing contracts, and each one was reviewed. The 56 deals that qualified carry exact quotes, which `deals.py` checks against the filings.
 
 Full method, error rates and what did not hold up: [docs/METHOD.md](docs/METHOD.md).
 
@@ -75,7 +77,7 @@ pip install -r requirements.txt
 python -m unittest                # tests, including that the main numbers here match the data
 python -m validation.estimate     # corrected clause shares
 python findings.py                # the main numbers on this page
-python charts.py                  # the three charts
+python charts.py                  # the four charts
 ```
 
 Rebuilding from the SEC takes about 5 hours and 1 GB of disk. The SEC asks automated tools for a contact email, which the code reads from `SEC_CONTACT` and sends only to sec.gov:

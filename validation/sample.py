@@ -1,4 +1,4 @@
-"""Draw the random sample that people or models label by codebook.   Usage: python -m validation.sample   (offline)
+"""Draw the random sample to label by codebook.   Usage: python -m validation.sample   (offline)
 
 300 unique agreements signed in 2023 or later that mention AI, chosen at random with a fixed seed. The first 100 are for writing
 the rules (dev); the other 200 are only for measuring them (test). The rule's own answers are not in the sheets.

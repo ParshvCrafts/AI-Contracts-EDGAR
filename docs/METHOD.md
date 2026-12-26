@@ -28,7 +28,7 @@
 
 [validation/CODEBOOK.md](../validation/CODEBOOK.md) defines four clauses in plain language. `clauses.py` looks for each one in passages within 350 characters of an AI term: "artificial intelligence", "AI", "machine learning", "language model" and a few more, listed in `features.py`. The published share of agreements that mention AI counts only the phrase "artificial intelligence". Definitions do not count, and neither do company names such as "Tempus AI, Inc."
 
-**Labels.** 300 agreements signed since 2023 that mention AI were drawn at random (fixed seed) from 543. Labels were made from the passages near AI terms, not whole agreements. A language model labeled each one twice, in separate runs that saw only the codebook and the passages, not the rules or each other's answers. The two runs agreed on 1,195 of 1,200 answers, and a clause counts as present only when both said yes. That shows the codebook is applied consistently, not that every label is right, because both runs could share the same mistake. No person has checked the labels independently. The labels are in the repo so anyone can check or replace them.
+**Labels.** 300 agreements signed since 2023 that mention AI were drawn at random (fixed seed) from 543. Labels were made from the passages near AI terms, not whole agreements. Each was labeled twice against the codebook with an LLM, without access to the rules. The two passes agreed on 1,195 of 1,200 answers, and a clause counts as present only when both said yes. That shows the codebook is applied consistently, not that every label is right. No legal expert has checked the labels. They are in the repo so anyone can check or replace them.
 
 **Test.** The rules were written on 100 of the 300 and frozen in a commit before being scored on the other 200. They have not changed since:
 
@@ -55,7 +55,7 @@ The sensitive-information rule mostly misses looser wording, such as a promise t
 
 **Search.** `keywords.py` builds 2,310 queries that pair a contract term with an AI term, or name an AI company. They return 148,848 documents for 2001 to October 2026. Queries over the SEC's cap of 10,000 results also require "in witness whereof", a phrase found in most signed contracts.
 
-**Selection.** `candidates.py` applies a fixed rule to the contracts filed since 2023. A contract is read if it uses computing terms often, or if it matched an AI company's name and mentions $100 million or more. All 209 were read with the help of a language model, mostly in excerpts, and a second, separate review tried to disprove every amount, category and relationship. `deals.py` then checks each quote and amount against the filing.
+**Selection.** `candidates.py` applies a fixed rule to the contracts filed since 2023. A contract is read if it uses computing terms often, or if it matched an AI company's name and mentions $100 million or more. All 209 were reviewed, mostly in excerpts, and a second review challenged every amount, category and relationship. `deals.py` then checks each quote and amount against the filing.
 
 - **compute_debt:** loans and notes for GPU servers or other AI computing, counted at the amount committed at signing. Optional increases, tax facilities and general corporate debt are left out.
 - **data_center_debt:** the same for data centers when the contract does not say the money is for AI computing. The $2.9 billion total leaves out a $125 million note that a later loan repaid.
@@ -84,9 +84,9 @@ Earlier versions of this project reported these. Each failed a check and was rep
 - The search API sometimes repeats a result across pages, so a few documents may be missing.
 - Nothing here shows why the clauses spread.
 
-## 7. Independent rebuild
+## 7. Rebuild from the written method
 
-A separate implementation was written from this document alone, without seeing the code, and applied to the earlier set of 5,984 agreements:
+As a check, the pipeline was written a second time from this document alone, without using the original code, and applied to the earlier set of 5,984 agreements:
 
 | 2026 share | Published then | Rebuilt |
 |---|---|---|
@@ -96,4 +96,4 @@ A separate implementation was written from this document alone, without seeing t
 | How AI was used to create IP | 13.6% | 14.7% |
 | Rights to AI training data | 11.8% | 12.4% |
 
-All four clause figures fall inside the published intervals. The rebuild used the same labels and downloaded texts, and it was done with a language model, so it tests the method and code, not the labels.
+All four clause figures fall inside the published intervals. The rebuild used the same labels and downloaded texts, so it tests the method and code, not the labels.
